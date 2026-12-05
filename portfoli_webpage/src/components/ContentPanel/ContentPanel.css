@@ -114,6 +114,11 @@
   min-height: 0;
   /* Room to scroll the last lines clear of the fade below */
   padding-bottom: 24px;
+  /* Keeps text and buttons clear of the scroll bar. The negative margin
+     moves the scroll bar out beside the column, so the text stays as wide
+     as before and lines up with Back */
+  margin-right: -22px;
+  padding-right: 22px;
   /* Text fades out at the bottom edge instead of being cut mid-line */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
@@ -253,6 +258,9 @@
   .panel {
     padding: 0 18px 28px;
     overflow-y: auto;
+    /* The full-width strip behind Back is wider than the padded column, so
+       without this it adds a sideways scroll bar along the bottom */
+    overflow-x: hidden;
     overscroll-behavior: contain;
     /* Text fades out at the bottom edge instead of being cut off */
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
@@ -263,6 +271,8 @@
     flex-shrink: 0;
     overflow: visible;
     padding-bottom: 0;
+    margin-right: 0;
+    padding-right: 0;
     -webkit-mask-image: none;
     mask-image: none;
   }
