@@ -13,7 +13,7 @@ test('shows the plain HTML sections when the scene throws', () => {
       <BrokenScene />
     </SceneErrorBoundary>
   );
-  expect(screen.getByRole('heading', { name: 'About Me' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Education' })).toBeInTheDocument();
   expect(screen.getByText(/Northern Michigan University/)).toBeInTheDocument();
 });
@@ -25,5 +25,5 @@ test('renders children when the scene works', () => {
     </SceneErrorBoundary>
   );
   expect(screen.getByText('scene')).toBeInTheDocument();
-  expect(screen.queryByRole('heading', { name: 'About Me' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Experience' })).not.toBeInTheDocument();
 });

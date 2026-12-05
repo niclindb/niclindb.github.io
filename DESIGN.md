@@ -43,11 +43,6 @@ typography:
     fontSize: "0.9rem"
     fontWeight: 500
     lineHeight: 1.4
-  kicker:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "0.8rem"
-    fontWeight: 500
-    letterSpacing: "0.08em"
 rounded:
   sm: "14px"
   md: "16px"
@@ -85,7 +80,7 @@ components:
     textColor: "{colors.violet}"
   chip:
     backgroundColor: "{colors.violet-wash}"
-    textColor: "{colors.violet}"
+    textColor: "{colors.violet-deep}"
     rounded: "{rounded.pill}"
     padding: "4px 12px"
   card-glass:
@@ -124,8 +119,8 @@ The playfulness lives in the scene and the transitions; the content itself is pl
 A cool, low-contrast morning palette: deep indigo ink, translucent white glass and one violet accent, all sitting on a lilac-to-rose dawn gradient.
 
 ### Primary
-- **Morning Violet** (`violet`): the only accent. Primary buttons, chip text, link text, list markers, the kicker label, focus outlines and the scrollbar.
-- **Deep Violet** (`violet-deep`): hover state of primary buttons only.
+- **Morning Violet** (`violet`): the only accent. Primary buttons, link text, list markers, focus outlines and the scrollbar.
+- **Deep Violet** (`violet-deep`): hover state of primary buttons, and chip text (the deeper shade keeps it readable on the wash).
 - **Violet Wash** (`violet-wash`): the 12% tint behind chips, soft buttons, hovered ghost buttons and the glow on a linked project.
 
 ### Neutral
@@ -155,7 +150,6 @@ A cool, low-contrast morning palette: deep indigo ink, translucent white glass a
 - **Title** (600, 1.2rem, 1.3): project and job names inside a section.
 - **Body** (400, 1.075rem, 1.65): panel text, in a column no wider than 620px.
 - **Label** (500, 0.85–0.95rem): buttons, chips, subheads, the subtitle.
-- **Kicker** (500, 0.8rem, 0.08em tracking, uppercase, violet): the small line above a title, like "C++ Project".
 
 ### Named Rules
 **The Two Families Rule.** Space Grotesk is only for names and headings; Inter is for everything else. No third font, and no Space Grotesk in running text.
@@ -194,7 +188,10 @@ Soft, rounded and quiet until hovered.
 - **Focus:** a 2px violet outline offset 2px on everything focusable.
 
 ### Chips
-- **Style:** violet wash, violet text, pill, 0.85rem medium. Used for tech stacks, dates and skills. Display only, never clickable.
+- **Style:** violet wash, deep violet text, pill, 0.85rem medium. Used only for tech stacks. Dates, grades, coursework and skill names are plain text. Display only, never clickable.
+
+### Intro
+- A glass card centred under the bubbles with one plain line about who Nick is and the pop hint below it. On short landscape screens only the hint shows. The plain fallback page opens with the same line.
 
 ### Cards / Containers
 - **Corner Style:** 20px (16px on phones).
@@ -227,3 +224,5 @@ Arriving from a link like `#web-apps/northern-oasis-camping` scrolls to that pro
 - **Don't** use sharp corners or square buttons; buttons and tags are always pills.
 - **Don't** use dark, hard or stacked shadows; depth comes from frost and one soft shadow.
 - **Don't** put a solid opaque background on a floating surface; it should let the sky through.
+- **Don't** put a small uppercase label (a kicker) above a heading; the heading carries its own weight.
+- **Don't** use chips for anything but tech stacks.

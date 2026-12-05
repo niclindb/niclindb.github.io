@@ -13,7 +13,7 @@ const DPR = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coar
 // The 3D bubble scene. It's loaded in its own chunk so the header and
 // page text show before three.js has downloaded. paused stops drawing
 // frames while an open section covers it.
-export default function Scene({ paused = false, ...props }) {
+export default function Scene({ paused = false, onContextLost, ...props }) {
   return (
     // Hidden from screen readers: BubbleMenu offers the same choices as
     // real buttons
@@ -23,6 +23,11 @@ export default function Scene({ paused = false, ...props }) {
       dpr={DPR}
       frameloop={paused ? 'demand' : 'always'}
       aria-hidden="true"
+      // If the browser takes the GPU context away (it does on phones short of
+      // memory), the bubbles are gone for good, so hand over to the plain page
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener('webglcontextlost', () => onContextLost?.(), { once: true });
+      }}
     >
       <ambientLight intensity={0.3} />
       <AmbientBubbles />

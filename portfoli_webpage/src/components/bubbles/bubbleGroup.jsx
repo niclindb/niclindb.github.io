@@ -19,16 +19,17 @@ function gridLayout(aspect, viewWidth, viewHeight, count) {
   const rows = Math.ceil(count / columns);
   let radius = columns === 2 ? 0.8 : 1;
   let gap = columns === 2 ? 0.4 : 0.6;
-  // Leave room for the header above and the hint below
-  const room = viewHeight * 0.78;
+  // Leave room for the header above and the intro line below
+  const room = viewHeight * (columns === 2 ? 0.68 : 0.72);
   const height = rows * radius * 2 + (rows - 1) * gap;
   if (height > room) {
     radius *= room / height;
     gap *= room / height;
   }
   const step = radius * 2 + gap;
-  // Nudge the grid down a little so it sits centred below the header
-  const top = ((rows - 1) * step) / 2 - 0.3;
+  // The intro under the bubbles is taller than the header above them, so the
+  // grid sits a little above the middle of the screen
+  const top = ((rows - 1) * step) / 2 + viewHeight * 0.03;
 
   return Array.from({ length: count }, (_, i) => {
     const row = Math.floor(i / columns);

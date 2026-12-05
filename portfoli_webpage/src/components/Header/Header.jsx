@@ -24,8 +24,10 @@ export default function Header() {
       )
     },
     {
-      name: 'Resume', 
+      name: 'Resume',
       label: 'Resume, PDF (opens in a new tab)',
+      // The link recruiters want most, so it keeps its word on phones too
+      keepLabel: true,
       url: `${import.meta.env.BASE_URL}Resume.pdf`, 
       icon: ( 
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -57,7 +59,7 @@ export default function Header() {
                     href={link.url}
                     target={target}
                     rel={rel}
-                    className="header__social-link"
+                    className={`header__social-link${link.keepLabel ? ' header__social-link--labelled' : ''}`}
                     aria-label={link.label}
                     title={link.name}
                   >

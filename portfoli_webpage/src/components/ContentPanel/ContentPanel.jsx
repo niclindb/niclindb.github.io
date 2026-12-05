@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { sections } from '../../content';
 import { prefersReducedMotion } from '../../motion';
 import SectionContent from './SectionContent';
+import { EMAIL } from '../ContactMenu/ContactMenu';
 import './ContentPanel.css';
 
 const HOME_BUBBLE_SIZE = 180;
@@ -127,6 +128,25 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
 
         <div className="panel__body">
           <SectionContent section={section} headingId="panel-title" linkedProject={linkedProject} />
+
+          {/* Every section ends with a way to get in touch, so the last thing a
+              reader sees is the next step rather than the end of a list */}
+          <aside className="panel__contact" aria-label="Get in touch">
+            <p className="panel__contact-text">Want to talk about this work?</p>
+            <div className="panel__contact-actions">
+              <a className="panel__contact-action panel__contact-action--primary" href={`mailto:${EMAIL}`}>
+                Email me
+              </a>
+              <a
+                className="panel__contact-action"
+                href={`${import.meta.env.BASE_URL}Resume.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Resume<span className="visually-hidden"> (PDF, opens in a new tab)</span>
+              </a>
+            </div>
+          </aside>
         </div>
 
         <nav className="panel__nav" aria-label="Sections">

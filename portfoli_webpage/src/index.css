@@ -7,6 +7,7 @@
   --ink: #23244d;
   --ink-soft: #55577f;
   --accent: #6d4fd8;
+  --accent-deep: #5a3ec4;
   --accent-soft: rgba(109, 79, 216, 0.12);
   --glass: rgba(255, 255, 255, 0.62);
   --glass-strong: rgba(255, 255, 255, 0.82);
@@ -101,15 +102,6 @@ body, html, #root {
   line-height: 1.6;
 }
 
-.card__kicker {
-  margin: 0 0 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .card__title {
   margin: 0 0 12px;
   font-family: var(--font-display);
@@ -142,9 +134,15 @@ body, html, #root {
   color: var(--ink-soft);
 }
 
-.card__degree > .chip {
-  display: inline-block;
-  margin-top: 8px;
+.card__degree-note {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.card__coursework {
+  margin: 0;
+  color: var(--ink-soft);
 }
 
 .card__honors {
@@ -238,6 +236,7 @@ body, html, #root {
 
 .card__summary {
   margin: 0 0 16px;
+  text-wrap: pretty;
   color: var(--ink-soft);
 }
 
@@ -254,13 +253,15 @@ body, html, #root {
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  /* The deeper violet keeps the text readable on the pale tint */
+  color: var(--accent-deep);
   font-size: 0.85rem;
   font-weight: 500;
 }
 
 .card__list {
   margin: 0 0 16px;
+  text-wrap: pretty;
   padding-left: 1.2em;
   color: var(--ink-soft);
 }
@@ -298,8 +299,8 @@ body, html, #root {
   gap: 12px;
 }
 
-.card__skill .chip {
-  justify-self: start;
+.card__skill-name {
+  font-weight: 500;
 }
 
 .card__skill-where {

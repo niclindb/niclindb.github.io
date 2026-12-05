@@ -1,11 +1,12 @@
 import Header from './components/Header/Header'
 import ContentPanel from './components/ContentPanel/ContentPanel'
-import SceneErrorBoundary from './components/SceneFallback/SceneFallback'
+import SceneErrorBoundary, { SceneFallback } from './components/SceneFallback/SceneFallback'
+import Intro from './components/Intro/Intro'
 import PopOverlay from './components/PopOverlay/PopOverlay'
 import BubbleMenu from './components/BubbleMenu/BubbleMenu'
 import { sections } from './content';
 import { parseHash, syncHash } from './deepLink';
-import { lazy, Suspense, useState, useCallback, useEffect } from 'react';
+import { lazy, Suspense, useState, useCallback, useEffect, useRef } from 'react';
 import './App.css';
 
 const Scene = lazy(() => import('./components/Scene/Scene'));
@@ -28,6 +29,11 @@ export default function App() {
   const [bubbleHomes, setBubbleHomes] = useState([]);
   // The bubble focused from the keyboard, which lifts like on hover
   const [focusedBubble, setFocusedBubble] = useState(null);
+  // The browser dropped the 3D scene (e.g. a phone ran short of GPU memory),
+  // so the plain version of the page is shown instead
+  const [sceneLost, setSceneLost] = useState(false);
+  const selectedRef = useRef(selectedBubble);
+  selectedRef.current = selectedBubble;
 
   // origin is where the bubble was on screen, so the pop starts there
   const handleBubbleSelect = useCallback((index, origin) => {
@@ -61,7 +67,16 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       const link = parseHash(window.location.hash);
-      if (!link) return;
+      // Back in the browser, or the phone's back gesture, closes the section
+      if (!link) {
+        if (selectedRef.current === null) return;
+        setReturningBubble(selectedRef.current);
+        setSelectedBubble(null);
+        setShowPanel(false);
+        setPop(null);
+        setLinkedProject(null);
+        return;
+      }
       setSelectedBubble(link.index);
       setShowPanel(true);
       setPop(null);
@@ -76,12 +91,14 @@ export default function App() {
   const handleLayout = useCallback((homes) => setBubbleHomes(homes), []);
   const handleBurst = useCallback(() => setShowPanel(true), []);
   const handlePopDone = useCallback(() => setPop(null), []);
+  const handleSceneLost = useCallback(() => setSceneLost(true), []);
 
   return (
     <div className="app">
       <Header />
 
       <main className="app__main">
+        {sceneLost ? <SceneFallback /> : (
         <SceneErrorBoundary>
           <Suspense fallback={null}>
             <Scene
@@ -92,6 +109,7 @@ export default function App() {
               returningBubble={returningBubble}
               focusedBubble={focusedBubble}
               onLayout={handleLayout}
+              onContextLost={handleSceneLost}
             />
           </Suspense>
 
@@ -103,12 +121,7 @@ export default function App() {
               restoreFocusTo={returningBubble}
             />
           )}
-          {selectedBubble === null && (
-            <p className="app__hint">
-              <span className="app__hint-pointer">Pop a bubble to explore</span>
-              <span className="app__hint-touch">Tap a bubble to explore</span>
-            </p>
-          )}
+          {selectedBubble === null && <Intro />}
           {selectedBubble !== null && showPanel && (
             <ContentPanel
               index={selectedBubble}
@@ -128,6 +141,7 @@ export default function App() {
             />
           )}
         </SceneErrorBoundary>
+        )}
       </main>
 
       {/* Tells screen readers which section is showing */}

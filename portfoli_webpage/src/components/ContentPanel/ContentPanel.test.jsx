@@ -11,10 +11,10 @@ test('shows the selected section and its neighbours', () => {
   render(<ContentPanel index={index} onClose={() => {}} onNavigate={onNavigate} />);
   expect(screen.getByRole('heading', { name: 'Web Apps' })).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole('button', { name: /C\+\+ Project/ }));
-  expect(onNavigate).toHaveBeenCalledWith(index + 1, 'next');
-  fireEvent.click(screen.getByRole('button', { name: /About Me/ }));
-  expect(onNavigate).toHaveBeenCalledWith(index - 1, 'prev');
+  fireEvent.click(screen.getByRole('button', { name: /Merge Sort/ }));
+  expect(onNavigate).toHaveBeenCalledWith(at('Merge Sort'), 'next');
+  fireEvent.click(screen.getByRole('button', { name: /Education/ }));
+  expect(onNavigate).toHaveBeenCalledWith(at('Education'), 'prev');
 });
 
 test('wraps around and closes with Back or Escape', () => {
@@ -40,7 +40,7 @@ test('lists both degrees in Education', () => {
 test('shows honors and relevant coursework in Education', () => {
   render(<ContentPanel index={at('Education')} onClose={() => {}} onNavigate={() => {}} />);
   expect(screen.getByRole('list', { name: 'Honors' })).toHaveTextContent('Dean’s List');
-  expect(screen.getByText('Parallel and Distributed Processing')).toBeInTheDocument();
+  expect(screen.getByText(/Parallel and Distributed Processing/)).toBeInTheDocument();
 });
 
 test('slides in from the side when moving between sections', () => {
@@ -48,8 +48,8 @@ test('slides in from the side when moving between sections', () => {
   expect(screen.getByRole('dialog')).toHaveClass('panel--next');
 });
 
-test('shows the merge sort visualizer in the C++ project', () => {
-  render(<ContentPanel index={at('C++ Project')} onClose={() => {}} onNavigate={() => {}} />);
+test('shows the merge sort visualizer in the merge sort section', () => {
+  render(<ContentPanel index={at('Merge Sort')} onClose={() => {}} onNavigate={() => {}} />);
   expect(screen.getByRole('figure', { name: 'Parallel merge sort visualizer' })).toBeInTheDocument();
   expect(screen.getByText(/last merge of the two halves runs on one thread/)).toBeInTheDocument();
 });
@@ -61,8 +61,8 @@ test('opens as a dialog with focus on the section heading', () => {
 });
 
 test('keeps focus on the arrow used to move between sections', () => {
-  render(<ContentPanel index={at('C++ Project')} entrance="next" onClose={() => {}} onNavigate={() => {}} />);
-  expect(screen.getByRole('button', { name: /Skills/ })).toHaveFocus();
+  render(<ContentPanel index={at('Merge Sort')} entrance="next" onClose={() => {}} onNavigate={() => {}} />);
+  expect(screen.getByRole('button', { name: /Experience/ })).toHaveFocus();
 });
 
 test('Tab cycles inside the open section', () => {
@@ -75,15 +75,18 @@ test('Tab cycles inside the open section', () => {
   expect(buttons[buttons.length - 1]).toHaveFocus();
 });
 
-test('leads About Me with work experience', () => {
-  render(<ContentPanel index={0} onClose={() => {}} onNavigate={() => {}} />);
+test('lists work history under Experience', () => {
+  render(<ContentPanel index={at('Experience')} onClose={() => {}} onNavigate={() => {}} />);
   expect(screen.getByText('Shumaker Technology Group')).toBeInTheDocument();
   expect(screen.getByText(/Web Development Intern/)).toBeInTheDocument();
-  expect(screen.getByText(/inventory app for moving stock/)).toBeInTheDocument();
+  // Getz's details live in Web Apps; Experience links there instead of repeating them
+  expect(screen.queryByText(/inventory app for moving stock/)).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /See the Shopify extensions/ }))
+    .toHaveAttribute('href', '#shopify-extensions');
 });
 
 test('lists what each job involved and its stack', () => {
-  render(<ContentPanel index={0} onClose={() => {}} onNavigate={() => {}} />);
+  render(<ContentPanel index={at('Experience')} onClose={() => {}} onNavigate={() => {}} />);
   expect(screen.getByText(/WordPress sites from Figma designs/)).toBeInTheDocument();
   expect(screen.getAllByRole('list', { name: 'Tech stack' })).toHaveLength(3);
   expect(screen.getByText(/ROS 2 for autonomous racing/)).toBeInTheDocument();
@@ -105,8 +108,8 @@ test('gives each web app its own stack and links', () => {
   expect(screen.getByRole('list', { name: 'Custom Shopify Extensions tech stack' })).toHaveTextContent('Shopify GraphQL');
   expect(screen.getByText(/Swap out just one color/)).toBeInTheDocument();
 
-  expect(screen.getByRole('link', { name: /See the code on GitHub/ }))
-    .toHaveAttribute('href', 'https://github.com/niclindb/Getzs-apps');
+  expect(screen.getAllByRole('link', { name: /See the code on GitHub/ }).map((a) => a.getAttribute('href')))
+    .toEqual(['https://github.com/niclindb/Getzs-apps', 'https://github.com/niclindb/TopLedger']);
   expect(screen.getByRole('link', { name: /Try the live site\s+for Northern Oasis Camping/ }))
     .toHaveAttribute('href', 'https://northernoasis-sigma.vercel.app');
   const live = screen.getByRole('link', { name: /Try the live site\s+for Bracelet Studio/ });
@@ -126,4 +129,12 @@ test('a link to one app scrolls to it and marks it', () => {
   expect(heading.closest('li')).toHaveClass('card__project--linked');
   expect(scrolled).toHaveBeenCalled();
   delete Element.prototype.scrollIntoView;
+});
+
+test('ends every section with a way to get in touch', () => {
+  render(<ContentPanel index={at('Skills')} onClose={() => {}} onNavigate={() => {}} />);
+  const contact = screen.getByRole('complementary', { name: 'Get in touch' });
+  expect(contact).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', expect.stringMatching(/^mailto:/));
+  expect(screen.getByRole('link', { name: /Resume/ })).toHaveAttribute('href', expect.stringMatching(/Resume\.pdf$/));
 });

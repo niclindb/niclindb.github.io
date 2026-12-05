@@ -88,7 +88,8 @@
   }
 
   .header__content {
-    padding: 8px 8px 8px 16px;
+    gap: 8px;
+    padding: 8px 8px 8px 14px;
   }
 
   .header__name {
@@ -100,7 +101,7 @@
   }
 
   .header__social-links {
-    gap: 4px;
+    gap: 0;
   }
 
   .header__social-link {
@@ -109,6 +110,23 @@
 
   .header__social-text {
     display: none;
+  }
+
+  /* Resume keeps its word instead of a generic file icon */
+  .header__social-link--labelled {
+    padding: 10px 8px;
+  }
+
+  .header__social-link--labelled .header__social-icon {
+    display: none;
+  }
+
+  .header__social-link--labelled .header__social-text {
+    display: inline;
+  }
+
+  .header__name {
+    white-space: nowrap;
   }
 }
 
@@ -144,11 +162,16 @@
 /* The narrowest phones: keep the name on one line next to the icons */
 @media (max-width: 360px) {
   .header__content {
-    gap: 8px;
+    gap: 4px;
+    padding-left: 12px;
   }
 
   .header__name {
-    white-space: nowrap;
+    font-size: 1.05rem;
+  }
+
+  .header__social-link--labelled {
+    padding: 10px 4px;
   }
 
   .header__social-links {

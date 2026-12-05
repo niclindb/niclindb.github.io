@@ -8,7 +8,6 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
 
   return (
     <>
-      {section.kicker && <p className="card__kicker">{section.kicker}</p>}
       {/* With an id the heading can take focus, so it's read out when the section opens */}
       <Heading id={headingId} tabIndex={headingId ? -1 : undefined} className="card__title">{section.title}</Heading>
       {section.summary && <p className="card__summary">{section.summary}</p>}
@@ -39,6 +38,12 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
               <ul className="card__list">
                 {job.highlights.map((item) => <li key={item}>{item}</li>)}
               </ul>
+              {job.link && (
+                <a className="card__link" href={job.link.href}>
+                  {job.link.text}
+                  <span aria-hidden="true"> →</span>
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -90,7 +95,7 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
                   <ul className="card__skills">
                     {group.items.map((item) => (
                       <li key={item.name} className="card__skill">
-                        <span className="chip">{item.name}</span>
+                        <span className="card__skill-name">{item.name}</span>
                         <span className="card__skill-where">{item.where}</span>
                       </li>
                     ))}
@@ -108,7 +113,7 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
             <li key={item.school} className="card__degree">
               <p className="card__school">{item.school}</p>
               <p className="card__degree-name">{item.degree}</p>
-              {item.note && <span className="chip">{item.note}</span>}
+              {item.note && <p className="card__degree-note">{item.note}</p>}
               {item.honors && (
                 <ul className="card__honors" aria-label="Honors">
                   {item.honors.map((honor) => <li key={honor}>{honor}</li>)}
@@ -117,9 +122,7 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
               {item.coursework && (
                 <>
                   <p className="card__subhead">Relevant coursework</p>
-                  <ul className="card__chips">
-                    {item.coursework.map((course) => <li key={course} className="chip">{course}</li>)}
-                  </ul>
+                  <p className="card__coursework">{item.coursework.join(' · ')}</p>
                 </>
               )}
             </li>
