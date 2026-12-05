@@ -1,0 +1,229 @@
+---
+name: Nick Lindberg · Portfolio
+description: Iridescent 3D bubbles over a dawn sky that pop open into frosted glass panels.
+colors:
+  ink: "#23244d"
+  ink-soft: "#55577f"
+  ink-panel: "#34365f"
+  violet: "#6d4fd8"
+  violet-deep: "#5a3ec4"
+  violet-wash: "rgba(109, 79, 216, 0.12)"
+  glass: "rgba(255, 255, 255, 0.62)"
+  glass-strong: "rgba(255, 255, 255, 0.82)"
+  glass-border: "rgba(255, 255, 255, 0.75)"
+  bubble-interior: "rgba(248, 245, 255, 0.78)"
+  dawn-sky-top: "#d4d4ef"
+  dawn-sky-mid: "#c9b8d6"
+  dawn-sky-low: "#b597a6"
+  white: "#ffffff"
+typography:
+  display:
+    fontFamily: "Space Grotesk, Inter, system-ui, sans-serif"
+    fontSize: "clamp(1.9rem, 4vw, 2.5rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+  headline:
+    fontFamily: "Space Grotesk, Inter, system-ui, sans-serif"
+    fontSize: "1.4rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  title:
+    fontFamily: "Space Grotesk, Inter, system-ui, sans-serif"
+    fontSize: "1.2rem"
+    fontWeight: 600
+    lineHeight: 1.3
+  body:
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.075rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 500
+    lineHeight: 1.4
+  kicker:
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 500
+    letterSpacing: "0.08em"
+rounded:
+  sm: "14px"
+  md: "16px"
+  lg: "20px"
+  pill: "999px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "32px"
+components:
+  button-primary:
+    backgroundColor: "{colors.violet}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.pill}"
+    padding: "10px 16px"
+    typography: "{typography.label}"
+  button-primary-hover:
+    backgroundColor: "{colors.violet-deep}"
+    textColor: "{colors.white}"
+  button-soft:
+    backgroundColor: "{colors.violet-wash}"
+    textColor: "{colors.violet}"
+    rounded: "{rounded.pill}"
+    padding: "8px 14px"
+    typography: "{typography.label}"
+  button-ghost:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "10px 16px"
+    typography: "{typography.label}"
+  button-ghost-hover:
+    backgroundColor: "{colors.violet-wash}"
+    textColor: "{colors.violet}"
+  chip:
+    backgroundColor: "{colors.violet-wash}"
+    textColor: "{colors.violet}"
+    rounded: "{rounded.pill}"
+    padding: "4px 12px"
+  card-glass:
+    backgroundColor: "{colors.glass-strong}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "28px 32px"
+  header-bar:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "12px 14px 12px 24px"
+---
+
+# Design System: Nick Lindberg · Portfolio
+
+## Overview
+
+**Creative North Star: "Soap Bubbles at Dawn"**
+
+The site is a soft, early-morning sky with iridescent soap bubbles floating in it. Each bubble is a section of Nick's work. You pop one, the scene frosts over like you've stepped inside it, and the content rises into place. Everything else (the header, the panels, the buttons) is made of the same frosted glass, so the interface feels like part of the morning rather than something laid on top of it.
+
+The mood is calm, light and a little playful, never loud. Color comes almost entirely from one violet, used sparingly against cool ink text and translucent white glass. Depth comes from blur and soft violet-tinted shadows, not hard edges. Motion is gentle and physical: things rise, slide and float home, and all of it switches off for visitors who ask for reduced motion.
+
+The playfulness lives in the scene and the transitions; the content itself is plain and readable. A recruiter skimming a panel should see clear type, short lines and real links, with nothing decorative competing for attention.
+
+**Key Characteristics:**
+- A 3D dawn sky (`dawn.hdr`, blurred) with iridescent, gently distorting bubbles as the navigation.
+- Frosted glass on every surface: translucent white, background blur, a thin white edge, a soft violet shadow.
+- One accent, a mid violet, for actions, chips, list markers and focus rings.
+- Pills for every button and tag; generous rounded corners on every panel.
+- Space Grotesk for names and headings, Inter for everything you read.
+
+## Colors
+
+A cool, low-contrast morning palette: deep indigo ink, translucent white glass and one violet accent, all sitting on a lilac-to-rose dawn gradient.
+
+### Primary
+- **Morning Violet** (`violet`): the only accent. Primary buttons, chip text, link text, list markers, the kicker label, focus outlines and the scrollbar.
+- **Deep Violet** (`violet-deep`): hover state of primary buttons only.
+- **Violet Wash** (`violet-wash`): the 12% tint behind chips, soft buttons, hovered ghost buttons and the glow on a linked project.
+
+### Neutral
+- **Night Indigo Ink** (`ink`): headings, names and primary text. Also the color of the bubble labels in the 3D scene.
+- **Dusk Ink** (`ink-soft`): secondary text, subtitles, summaries outside the panel, quiet controls.
+- **Panel Ink** (`ink-panel`): body text inside the opened panel, a step darker than Dusk Ink for readability on the frosted layer.
+- **Frosted Glass** (`glass`) and **Thick Frost** (`glass-strong`): translucent white surfaces; the header and hint use the lighter one, cards and popovers the thicker one.
+- **Glass Edge** (`glass-border`): the 1px white rim on every glass surface.
+- **Bubble Interior** (`bubble-interior`): the pale lavender frost that covers the scene when a bubble is open.
+- **Dawn Sky** (`dawn-sky-top` → `dawn-sky-mid` → `dawn-sky-low`): the page background gradient, matching the HDR sky so there's no flash before the 3D scene loads.
+
+### Named Rules
+**The One Violet Rule.** Violet is the only hue in the interface. Anything that isn't violet is ink or glass. New features don't introduce a second accent.
+
+**The Iridescence Belongs to Bubbles Rule.** The rainbow sheen (pink, cyan, yellow, lavender) appears only on bubbles: the 3D bubbles and the little bubble that floats home on Back. Flat UI never uses those colors.
+
+## Typography
+
+**Display Font:** Space Grotesk 500/600 (falls back to Inter)
+**Body Font:** Inter 400/500 (falls back to system-ui)
+
+**Character:** Space Grotesk gives names and headings a slightly technical, geometric voice that suits a software developer; Inter keeps the reading text neutral and easy to skim.
+
+### Hierarchy
+- **Display** (600, clamp(1.9rem, 4vw, 2.5rem), 1.2): the section title at the top of an open panel.
+- **Headline** (600, 1.4rem, 1.2, -0.01em): Nick's name in the header.
+- **Title** (600, 1.2rem, 1.3): project and job names inside a section.
+- **Body** (400, 1.075rem, 1.65): panel text, in a column no wider than 620px.
+- **Label** (500, 0.85–0.95rem): buttons, chips, subheads, the subtitle.
+- **Kicker** (500, 0.8rem, 0.08em tracking, uppercase, violet): the small line above a title, like "C++ Project".
+
+### Named Rules
+**The Two Families Rule.** Space Grotesk is only for names and headings; Inter is for everything else. No third font, and no Space Grotesk in running text.
+
+## Layout
+
+The page is a single full-screen 3D scene with a floating glass header (16px from the edges, 1200px max). Opening a section lays a frosted layer over the whole scene and centers one column of content (620px max) below the header, with Back at the top and Previous / Next at the bottom.
+
+On phones (≤640px) and short landscape screens (≤500px tall) the whole section scrolls as one below the header, Back sticks to the top, and the text fades out at the bottom edge instead of being cut off. Skills switch from a two-column list (11rem label, then description) to a stacked list at 560px. Touch screens get 44px minimum targets.
+
+Spacing is loose and even, mostly in steps of 4, 8, 16, 24 and 32px. Items within a section are separated by 16–20px gaps with a faint ink divider (`rgba(35, 36, 77, 0.1)`).
+
+## Elevation & Depth
+
+Depth is atmospheric: surfaces float in front of the sky through background blur (18px, saturate 140%), a translucent white fill, a white rim and one soft, violet-tinted shadow. There is a single shadow level, not a scale. Hover lifts are tiny (1px up).
+
+### Shadow Vocabulary
+- **Float** (`0 12px 40px rgba(45, 36, 99, 0.16)`): every floating glass surface: header, cards, contact popover.
+- **Sticky lift** (`0 2px 10px rgba(45, 36, 99, 0.1)`): the sticky Back button on phones.
+
+### Named Rules
+**The Frost Not Shadow Rule.** Separate a surface from the scene with blur and translucency first. Never add a darker or harder shadow to make something stand out.
+
+## Shapes
+
+Everything is soft. Panels and the header use 20px corners (16px on phones and for the contact popover, 14px for small inset areas), and every button, chip and tag is a full pill. Bubbles and focus rings around bubbles are perfect circles. There are no sharp corners in the interface except the bars in the merge sort chart (3px).
+
+## Components
+
+### Buttons
+Soft, rounded and quiet until hovered.
+- **Shape:** full pill (999px).
+- **Primary** (Resume, Email me): solid violet with white text; hover deepens the violet and lifts 1px.
+- **Soft** (Previous / Next, Copy): violet wash with violet text; hover thickens the wash to 20% and lifts 1px.
+- **Ghost** (header links, Back): ink text, no fill; hover adds the violet wash and turns the text violet.
+- **Focus:** a 2px violet outline offset 2px on everything focusable.
+
+### Chips
+- **Style:** violet wash, violet text, pill, 0.85rem medium. Used for tech stacks, dates and skills. Display only, never clickable.
+
+### Cards / Containers
+- **Corner Style:** 20px (16px on phones).
+- **Background:** Thick Frost with an 18px backdrop blur.
+- **Shadow Strategy:** Float (see Elevation).
+- **Border:** 1px Glass Edge.
+- **Internal Padding:** 28px 32px (22px 20px on phones).
+
+### Navigation
+- **Header:** a floating glass bar with the name and "Software Developer" on the left, and pill links on the right. On phones the link text hides and only the icons remain.
+- **Bubbles:** the main navigation. Each 3D bubble has an invisible circular button over it for keyboard and screen reader users, with a violet ring offset 12px when focused.
+
+### Signature: the bubble pop
+Selecting a bubble pops it, frosts the scene with the Bubble Interior layer, and raises the panel's pieces in a short stagger (0.5s, `cubic-bezier(0.22, 1, 0.36, 1)`, 40ms apart). Previous / Next slide the content 48px sideways instead of popping again. Back shrinks the content into a small iridescent bubble that floats home, and that bubble reinflates first.
+
+### Signature: linked project glow
+Arriving from a link like `#web-apps/northern-oasis-camping` scrolls to that project and washes it in violet for a moment (2.6s fade), so the visitor sees where they landed.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** build every new surface from the same glass recipe: Thick Frost fill, 18px blur, 1px Glass Edge, Float shadow, 20px corners.
+- **Do** keep violet (`#6d4fd8`) the single accent, and use the violet wash for anything secondary.
+- **Do** use Space Grotesk 600 for headings and Inter for all reading text, with body line height around 1.65.
+- **Do** keep reading columns at or under 620px and touch targets at 44px or more.
+- **Do** give every animation a `prefers-reduced-motion` off switch, and use the `cubic-bezier(0.22, 1, 0.36, 1)` ease for entrances.
+
+### Don't:
+- **Don't** introduce a second accent hue or use the bubble iridescence colors in flat UI.
+- **Don't** use sharp corners or square buttons; buttons and tags are always pills.
+- **Don't** use dark, hard or stacked shadows; depth comes from frost and one soft shadow.
+- **Don't** put a solid opaque background on a floating surface; it should let the sky through.

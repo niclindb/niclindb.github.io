@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T02:52:17.334901+00:00",
+  "title": "Design System: Nick Lindberg · Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Indigo Ink",
+        "tonalRamp": [
+          "oklch(15% 0.015 280)",
+          "oklch(25% 0.045 280)",
+          "oklch(38% 0.084 280)",
+          "oklch(50% 0.090 280)",
+          "oklch(62% 0.090 280)",
+          "oklch(74% 0.078 280)",
+          "oklch(85% 0.045 280)",
+          "oklch(95% 0.015 280)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Dusk Ink",
+        "tonalRamp": [
+          "oklch(15% 0.012 280)",
+          "oklch(25% 0.035 280)",
+          "oklch(38% 0.065 280)",
+          "oklch(50% 0.070 280)",
+          "oklch(62% 0.070 280)",
+          "oklch(74% 0.061 280)",
+          "oklch(85% 0.035 280)",
+          "oklch(95% 0.012 280)"
+        ]
+      },
+      "ink-panel": {
+        "role": "neutral",
+        "displayName": "Panel Ink",
+        "tonalRamp": [
+          "oklch(15% 0.013 280)",
+          "oklch(25% 0.040 280)",
+          "oklch(38% 0.075 280)",
+          "oklch(50% 0.080 280)",
+          "oklch(62% 0.080 280)",
+          "oklch(74% 0.069 280)",
+          "oklch(85% 0.040 280)",
+          "oklch(95% 0.013 280)"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Morning Violet",
+        "tonalRamp": [
+          "oklch(15% 0.033 290)",
+          "oklch(25% 0.100 290)",
+          "oklch(38% 0.187 290)",
+          "oklch(50% 0.200 290)",
+          "oklch(62% 0.200 290)",
+          "oklch(74% 0.173 290)",
+          "oklch(85% 0.100 290)",
+          "oklch(95% 0.033 290)"
+        ]
+      },
+      "violet-deep": {
+        "role": "primary",
+        "displayName": "Deep Violet",
+        "tonalRamp": [
+          "oklch(15% 0.033 288)",
+          "oklch(25% 0.100 288)",
+          "oklch(38% 0.187 288)",
+          "oklch(50% 0.200 288)",
+          "oklch(62% 0.200 288)",
+          "oklch(74% 0.173 288)",
+          "oklch(85% 0.100 288)",
+          "oklch(95% 0.033 288)"
+        ]
+      },
+      "violet-wash": {
+        "role": "primary",
+        "displayName": "Violet Wash"
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Frosted Glass"
+      },
+      "glass-strong": {
+        "role": "neutral",
+        "displayName": "Thick Frost"
+      },
+      "glass-border": {
+        "role": "neutral",
+        "displayName": "Glass Edge"
+      },
+      "bubble-interior": {
+        "role": "neutral",
+        "displayName": "Bubble Interior"
+      },
+      "dawn-sky-top": {
+        "role": "neutral",
+        "displayName": "Dawn Sky, top",
+        "tonalRamp": [
+          "oklch(15% 0.008 285)",
+          "oklch(25% 0.025 285)",
+          "oklch(38% 0.047 285)",
+          "oklch(50% 0.050 285)",
+          "oklch(62% 0.050 285)",
+          "oklch(74% 0.043 285)",
+          "oklch(85% 0.025 285)",
+          "oklch(95% 0.008 285)"
+        ]
+      },
+      "dawn-sky-mid": {
+        "role": "neutral",
+        "displayName": "Dawn Sky, middle",
+        "tonalRamp": [
+          "oklch(15% 0.008 320)",
+          "oklch(25% 0.025 320)",
+          "oklch(38% 0.047 320)",
+          "oklch(50% 0.050 320)",
+          "oklch(62% 0.050 320)",
+          "oklch(74% 0.043 320)",
+          "oklch(85% 0.025 320)",
+          "oklch(95% 0.008 320)"
+        ]
+      },
+      "dawn-sky-low": {
+        "role": "neutral",
+        "displayName": "Dawn Sky, horizon",
+        "tonalRamp": [
+          "oklch(15% 0.010 355)",
+          "oklch(25% 0.030 355)",
+          "oklch(38% 0.056 355)",
+          "oklch(50% 0.060 355)",
+          "oklch(62% 0.060 355)",
+          "oklch(74% 0.052 355)",
+          "oklch(85% 0.030 355)",
+          "oklch(95% 0.010 355)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Section title at the top of an open panel."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nick's name in the header."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project and job names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Panel reading text, 620px column max."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, subheads."
+      },
+      "kicker": {
+        "displayName": "Kicker",
+        "purpose": "Uppercase violet line above a title."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 12px 40px rgba(45, 36, 99, 0.16)",
+        "purpose": "Every floating glass surface."
+      },
+      {
+        "name": "sticky-lift",
+        "value": "0 2px 10px rgba(45, 36, 99, 0.1)",
+        "purpose": "Sticky Back button on phones."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-entrance",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Panel rise-in after a pop and section slides."
+      },
+      {
+        "name": "rise-in",
+        "value": "0.5s, 40ms stagger, 14px",
+        "purpose": "Panel pieces rising after a pop."
+      },
+      {
+        "name": "slide",
+        "value": "0.4s, 48px",
+        "purpose": "Previous / Next section change."
+      },
+      {
+        "name": "state",
+        "value": "0.2s ease",
+        "purpose": "Hover color and 1px lift on buttons."
+      },
+      {
+        "name": "linked-glow",
+        "value": "2.6s ease-out, 0.4s delay",
+        "purpose": "Violet wash on a project reached by link."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-phone",
+        "value": "360px"
+      },
+      {
+        "name": "skills-stack",
+        "value": "560px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "short-landscape",
+        "value": "max-height 500px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid violet pill for the one main action, like Resume or Email me.",
+      "html": "<button class=\"ds-btn-primary\">Resume</button>",
+      "css": ".ds-btn-primary { font-family: Inter, system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; padding: 10px 16px; background: #6d4fd8; color: #fff; } .ds-btn-primary:hover { background: #5a3ec4; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #6d4fd8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Soft Button",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Violet-wash pill for secondary actions like Previous / Next and Copy.",
+      "html": "<button class=\"ds-btn-soft\">Next: Skills →</button>",
+      "css": ".ds-btn-soft { font-family: Inter, system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; font-size: 0.95rem; padding: 8px 14px; background: rgba(109,79,216,0.12); color: #6d4fd8; } .ds-btn-soft:hover { background: rgba(109,79,216,0.2); transform: translateY(-1px); } .ds-btn-soft:focus-visible { outline: 2px solid #6d4fd8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Unfilled ink pill for header links and Back; gains the violet wash on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">GitHub</a>",
+      "css": ".ds-btn-ghost { font-family: Inter, system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; padding: 10px 16px; background: none; color: #23244d; } .ds-btn-ghost:hover { background: rgba(109,79,216,0.12); color: #6d4fd8; } .ds-btn-ghost:focus-visible { outline: 2px solid #6d4fd8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Display-only pill for tech stacks, dates and skills.",
+      "html": "<span class=\"ds-chip\">React</span> <span class=\"ds-chip\">TypeScript</span>",
+      "css": ".ds-chip { font-family: Inter, system-ui, sans-serif; display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(109,79,216,0.12); color: #6d4fd8; font-size: 0.85rem; font-weight: 500; }"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "The frosted card used for section content and the plain fallback page.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-card-kicker\">C++ Project</p><h2 class=\"ds-card-title\">Parallel Merge Sort</h2><p class=\"ds-card-summary\">Each thread sorts its own slice, then slices merge in pairs.</p></article>",
+      "css": ".ds-card { font-family: Inter, system-ui, sans-serif; background: rgba(255,255,255,0.82); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 12px 40px rgba(45,36,99,0.16); border-radius: 20px; padding: 28px 32px; line-height: 1.6; color: #23244d; max-width: 520px; } .ds-card-kicker { margin: 0 0 4px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #6d4fd8; } .ds-card-title { font-family: 'Space Grotesk', Inter, sans-serif; margin: 0 0 12px; font-weight: 600; font-size: 1.75rem; line-height: 1.2; } .ds-card-summary { margin: 0; color: #55577f; }"
+    },
+    {
+      "name": "Header Bar",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Floating glass header with the name on the left and pill links on the right.",
+      "html": "<header class=\"ds-header\"><div><p class=\"ds-header-name\">Nick Lindberg</p><p class=\"ds-header-sub\">Software Developer</p></div><nav class=\"ds-header-links\"><a class=\"ds-header-link\" href=\"#\">GitHub</a><a class=\"ds-header-link ds-header-link--primary\" href=\"#\">Resume</a></nav></header>",
+      "css": ".ds-header { font-family: Inter, system-ui, sans-serif; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px 12px 24px; background: rgba(255,255,255,0.62); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.75); border-radius: 20px; box-shadow: 0 12px 40px rgba(45,36,99,0.16); } .ds-header-name { font-family: 'Space Grotesk', Inter, sans-serif; margin: 0; font-size: 1.4rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: #23244d; } .ds-header-sub { margin: 2px 0 0; font-size: 0.85rem; color: #55577f; } .ds-header-links { display: flex; gap: 8px; } .ds-header-link { font-family: Inter, system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; padding: 10px 16px; color: #23244d; } .ds-header-link:hover { background: rgba(109,79,216,0.12); color: #6d4fd8; } .ds-header-link--primary { background: #6d4fd8; color: #fff; } .ds-header-link--primary:hover { background: #5a3ec4; color: #fff; transform: translateY(-1px); } .ds-header-link:focus-visible { outline: 2px solid #6d4fd8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Home Bubble",
+      "kind": "custom",
+      "description": "The small iridescent bubble the content shrinks into on Back; the only flat-UI use of the rainbow sheen.",
+      "html": "<div class=\"ds-bubble\"></div>",
+      "css": ".ds-bubble { width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 55%, rgba(236,222,255,0.55) 80%, rgba(255,255,255,0.9) 100%), conic-gradient(from 40deg, rgba(255,140,220,0.35), rgba(130,220,255,0.35), rgba(255,240,150,0.3), rgba(180,140,255,0.35), rgba(255,140,220,0.35)); box-shadow: 0 0 0 1.5px rgba(255,255,255,0.85) inset, 0 8px 30px rgba(45,36,99,0.15); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Soap Bubbles at Dawn",
+    "overview": "The site is a soft, early-morning sky with iridescent soap bubbles floating in it. Each bubble is a section of Nick's work. You pop one, the scene frosts over like you've stepped inside it, and the content rises into place. Everything else (the header, the panels, the buttons) is made of the same frosted glass, so the interface feels like part of the morning rather than something laid on top of it.\n\nThe mood is calm, light and a little playful, never loud. Color comes almost entirely from one violet, used sparingly against cool ink text and translucent white glass. Depth comes from blur and soft violet-tinted shadows, not hard edges. Motion is gentle and physical: things rise, slide and float home, and all of it switches off for visitors who ask for reduced motion.\n\nThe playfulness lives in the scene and the transitions; the content itself is plain and readable. A recruiter skimming a panel should see clear type, short lines and real links, with nothing decorative competing for attention.",
+    "keyCharacteristics": [
+      "A 3D dawn sky (`dawn.hdr`, blurred) with iridescent, gently distorting bubbles as the navigation.",
+      "Frosted glass on every surface: translucent white, background blur, a thin white edge, a soft violet shadow.",
+      "One accent, a mid violet, for actions, chips, list markers and focus rings.",
+      "Pills for every button and tag; generous rounded corners on every panel.",
+      "Space Grotesk for names and headings, Inter for everything you read."
+    ],
+    "rules": [
+      {
+        "name": "The One Violet Rule",
+        "body": "Violet is the only hue in the interface. Anything that isn't violet is ink or glass. New features don't introduce a second accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Iridescence Belongs to Bubbles Rule",
+        "body": "The rainbow sheen (pink, cyan, yellow, lavender) appears only on bubbles: the 3D bubbles and the little bubble that floats home on Back. Flat UI never uses those colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Families Rule",
+        "body": "Space Grotesk is only for names and headings; Inter is for everything else. No third font, and no Space Grotesk in running text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Frost Not Shadow Rule",
+        "body": "Separate a surface from the scene with blur and translucency first. Never add a darker or harder shadow to make something stand out.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build every new surface from the same glass recipe: Thick Frost fill, 18px blur, 1px Glass Edge, Float shadow, 20px corners.",
+      "Do keep violet (`#6d4fd8`) the single accent, and use the violet wash for anything secondary.",
+      "Do use Space Grotesk 600 for headings and Inter for all reading text, with body line height around 1.65.",
+      "Do keep reading columns at or under 620px and touch targets at 44px or more.",
+      "Do give every animation a `prefers-reduced-motion` off switch, and use the `cubic-bezier(0.22, 1, 0.36, 1)` ease for entrances."
+    ],
+    "donts": [
+      "Don't introduce a second accent hue or use the bubble iridescence colors in flat UI.",
+      "Don't use sharp corners or square buttons; buttons and tags are always pills.",
+      "Don't use dark, hard or stacked shadows; depth comes from frost and one soft shadow.",
+      "Don't put a solid opaque background on a floating surface; it should let the sky through."
+    ]
+  }
+}
