@@ -1,0 +1,6 @@
+{
+  "files": ["portfoli_webpage/index.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
