@@ -1,13 +1,16 @@
 import { Component } from 'react';
 import { sections } from '../../content';
 import SectionContent from '../ContentPanel/SectionContent';
+import Intro from '../Intro/Intro';
 import './SceneFallback.css';
 
 // Plain HTML version of the bubble content, shown when the 3D scene fails
-// (e.g. WebGL is unavailable or a CDN asset can't be fetched).
+// (e.g. WebGL is unavailable, the browser drops it, or an asset can't be
+// fetched).
 export function SceneFallback() {
   return (
     <div className="scene-fallback">
+      <Intro hint={false} />
       {sections.map((section) => (
         <section key={section.label} className="scene-fallback__section card">
           <SectionContent section={section} />

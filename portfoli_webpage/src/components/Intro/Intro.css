@@ -1,0 +1,100 @@
+/* Sits under the bubble grid on the landing scene */
+.intro {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: min(34rem, calc(100% - 32px));
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  padding: 14px 22px 12px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  pointer-events: none;
+  animation: intro-in 0.6s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* On the plain fallback page it's part of the flow, above the sections */
+.intro--static {
+  position: static;
+  width: auto;
+  max-width: 34rem;
+  margin: 0 auto 20px;
+  transform: none;
+  animation: none;
+}
+
+.intro__line {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.intro__hint {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+@keyframes intro-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translateX(-50%); }
+}
+
+.intro__hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .intro__hint-pointer {
+    display: none;
+  }
+
+  .intro__hint-touch {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    bottom: 14px;
+    padding: 10px 16px;
+  }
+
+  .intro__line {
+    font-size: 0.88rem;
+  }
+
+  .intro__hint {
+    font-size: 0.78rem;
+  }
+}
+
+/* Short landscape phones: just the hint, so the bubbles keep their room */
+@media (max-height: 500px) {
+  .intro:not(.intro--static) .intro__line {
+    display: none;
+  }
+
+  .intro:not(.intro--static) {
+    width: auto;
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+
+  .intro:not(.intro--static) .intro__hint {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    animation: none;
+  }
+}

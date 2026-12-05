@@ -1,46 +1,8 @@
 // Text shown when a bubble is opened, and on the plain HTML fallback page.
 // Order matches the bubble layout in components/bubbles/bubbleGroup.jsx.
+// Web Apps comes first because the live projects are the strongest proof.
 
 export const sections = [
-  {
-    label: 'About Me',
-    // Opens this section from a link: niclindb.github.io/#about-me
-    slug: 'about-me',
-    title: 'About Me',
-    // Roles and dates are from public/Resume.pdf; the Figma and municipality
-    // details are from Nick. Client sites aren't named.
-    jobs: [
-      {
-        company: 'Shumaker Technology Group',
-        role: 'Web Development Intern · September 2026 to present',
-        stack: ['WordPress', 'Figma'],
-        highlights: [
-          'Build new responsive, WCAG-accessible WordPress sites from Figma designs, mostly for municipalities and townships',
-          'Maintain live client sites, from page changes and announcements to support tickets',
-        ],
-      },
-      {
-        company: 'Michigan State University · Biosystems & Agricultural Engineering',
-        role: 'Student Research Assistant · June to August 2026',
-        stack: ['ROS 2', 'TensorRT'],
-        highlights: [
-          'Integrated a 3D opponent detection model into ROS 2 for autonomous racing',
-          'Optimized it with TensorRT to run inference in under 6 ms',
-          'Checked detection and position accuracy against ground-truth benchmarks so it could be trusted in real-time racing',
-        ],
-      },
-      {
-        company: 'Getz’s Clothiers · Marquette, Michigan',
-        role: 'Software Developer · March 2022 to May 2026',
-        stack: ['Shopify', 'React', 'Liquid'],
-        highlights: [
-          'Point-of-sale features: automatic discounts, held inventory, product cost look-up and charge-account orders',
-          'An inventory app for moving stock between inventory locations with barcode scanning',
-          'Product pricing and barcode label printing',
-        ],
-      },
-    ],
-  },
   {
     label: 'Web Apps',
     // Opens this section from a link: niclindb.github.io/#web-apps
@@ -83,7 +45,7 @@ export const sections = [
       {
         name: 'Top Ledger',
         slug: 'top-ledger',
-        // From public/Resume.pdf. No public link yet.
+        // From public/Resume.pdf. The code is the public niclindb/TopLedger repo.
         summary:
           'A full-stack sports betting tracker. Users place simulated bets and follow their profit and loss in real time.',
         stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
@@ -92,6 +54,7 @@ export const sections = [
           'Sign-in handled by Supabase authentication',
           'Users and their wagers stored as related tables in PostgreSQL',
         ],
+        link: { href: 'https://github.com/niclindb/TopLedger', text: 'See the code on GitHub' },
       },
       {
         name: 'Bracelet Studio',
@@ -112,11 +75,10 @@ export const sections = [
     ],
   },
   {
-    label: 'C++ Project',
+    label: 'Merge Sort',
     // Opens this section from a link: niclindb.github.io/#merge-sort
     slug: 'merge-sort',
-    kicker: 'C++ Project',
-    title: 'Parallel Merge Sort',
+    title: 'Parallel Merge Sort in C++',
     stack: ['C++'],
     // Shows the interactive visualizer from components/MergeSortDemo
     demo: 'parallel-merge-sort',
@@ -126,6 +88,46 @@ export const sections = [
       'With p threads, sorting the slices is fully parallel, so each thread does about 1/p of the O(n log n) work',
       'Each merge round halves the number of busy threads, and the last merge of the two halves runs on one thread, which is what limits the speedup',
       'The visualizer above counts every comparison as a step, so the speedup it shows is measured against one thread sorting the same array',
+    ],
+  },
+  {
+    label: 'Experience',
+    // Opens this section from a link: niclindb.github.io/#experience
+    // (the old #about-me link still works, see deepLink.js)
+    slug: 'experience',
+    title: 'Experience',
+    // Roles and dates are from public/Resume.pdf; the Figma and municipality
+    // details are from Nick. Client sites aren't named.
+    jobs: [
+      {
+        company: 'Shumaker Technology Group',
+        role: 'Web Development Intern · September 2026 to present',
+        stack: ['WordPress', 'Figma'],
+        highlights: [
+          'Build new responsive, WCAG-accessible WordPress sites from Figma designs, mostly for municipalities and townships',
+          'Maintain live client sites, from page changes and announcements to support tickets',
+        ],
+      },
+      {
+        company: 'Michigan State University · Biosystems & Agricultural Engineering',
+        role: 'Student Research Assistant · June to August 2026',
+        stack: ['ROS 2', 'TensorRT'],
+        highlights: [
+          'Integrated a 3D opponent detection model into ROS 2 for autonomous racing',
+          'Optimized it with TensorRT to run inference in under 6 ms',
+          'Checked detection and position accuracy against ground-truth benchmarks so it could be trusted in real-time racing',
+        ],
+      },
+      {
+        company: 'Getz’s Clothiers · Marquette, Michigan',
+        role: 'Software Developer · March 2022 to May 2026',
+        stack: ['Shopify', 'React', 'Liquid'],
+        highlights: [
+          'Built the store’s custom point-of-sale features and an inventory app for its staff',
+        ],
+        // The details live with the project in Web Apps, so they aren't repeated here
+        link: { href: '#shopify-extensions', text: 'See the Shopify extensions' },
+      },
     ],
   },
   {
