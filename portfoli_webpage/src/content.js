@@ -7,6 +7,8 @@ export const sections = [
     label: 'Web Apps',
     // Opens this section from a link: niclindb.github.io/#web-apps
     slug: 'web-apps',
+    // Asked at the end of the section, next to Email me and Resume
+    contactPrompt: 'Want to hear how one of these was built?',
     title: 'Web Apps',
     // Every web app in one place, each with its own stack and links.
     projects: [
@@ -78,6 +80,8 @@ export const sections = [
     label: 'Merge Sort',
     // Opens this section from a link: niclindb.github.io/#merge-sort
     slug: 'merge-sort',
+    // Asked at the end of the section, next to Email me and Resume
+    contactPrompt: 'Curious how the threads split the work?',
     title: 'Parallel Merge Sort in C++',
     stack: ['C++'],
     // Shows the interactive visualizer from components/MergeSortDemo
@@ -95,6 +99,8 @@ export const sections = [
     // Opens this section from a link: niclindb.github.io/#experience
     // (the old #about-me link still works, see deepLink.js)
     slug: 'experience',
+    // Asked at the end of the section, next to Email me and Resume
+    contactPrompt: 'Hiring for a developer role?',
     title: 'Experience',
     // Roles and dates are from public/Resume.pdf; the Figma and municipality
     // details are from Nick. Client sites aren't named.
@@ -134,6 +140,8 @@ export const sections = [
     label: 'Skills',
     // Opens this section from a link: niclindb.github.io/#skills
     slug: 'skills',
+    // Asked at the end of the section, next to Email me and Resume
+    contactPrompt: 'Want to talk through any of these?',
     title: 'Skills',
     // Each skill names where it was used. Getz’s, Top Ledger and the research
     // job are from public/Resume.pdf (the AVL tree from the earlier resume);
@@ -199,6 +207,8 @@ export const sections = [
     label: 'Education',
     // Opens this section from a link: niclindb.github.io/#education
     slug: 'education',
+    // Asked at the end of the section, next to Email me and Resume
+    contactPrompt: 'Questions about my coursework or research?',
     title: 'Education',
     degrees: [
       {
