@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "source-code-pro",
+        "createdAt": "2026-12-05T03:19:47.491Z",
+        "reason": "agent decision: pre-existing default monospace stack for <code> elements only, not a brand font"
+      }
+    ]
+  }
+}
