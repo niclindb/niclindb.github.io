@@ -1,37 +1,79 @@
 // Text shown when a bubble is opened, and on the plain HTML fallback page.
 // Order matches the bubble layout in components/bubbles/bubbleGroup.jsx.
-// Education and Skills come first (Nick's call), then the projects and work history.
+// Web Apps comes first because the live projects are the strongest proof,
+// then Skills and Education (Nick's call), then the rest.
 
 export const sections = [
   {
-    label: 'Education',
-    // Opens this section from a link: niclindb.github.io/#education
-    slug: 'education',
+    label: 'Web Apps',
+    // Opens this section from a link: niclindb.github.io/#web-apps
+    slug: 'web-apps',
     // Asked at the end of the section, next to Email me and Resume
-    contactPrompt: 'Questions about my coursework or research?',
-    title: 'Education',
-    degrees: [
+    contactPrompt: 'Want to hear how one of these was built?',
+    title: 'Web Apps',
+    // Every web app in one place, each with its own stack and links.
+    projects: [
       {
-        school: 'Michigan State University',
-        degree: 'Master of Science in Computer Science',
-        note: 'Expected May 2028',
+        name: 'Northern Oasis Camping',
+        slug: 'northern-oasis-camping',
+        context: 'Built for a campsite in Michigan’s Upper Peninsula',
+        // From Nick (2026-11-12), including the live link.
+        summary:
+          'A direct-booking website for a dispersed campsite, so the owner takes reservations without going through a marketplace. Guests pick their dates on one calendar, choose sites and add-ons like canoe rentals and firewood, and pay by card.',
+        stack: ['React', 'TypeScript', 'Vite', 'Stripe', 'Postgres (Neon)', 'Vercel'],
+        highlights: [
+          'Live availability across 5 sites, with per-night limits on rental gear',
+          'Sites are held for 10 minutes during checkout so two guests can’t book the same night',
+          'Stripe handles payments and refunds, and a fully refunded booking cancels itself',
+          'Guests get a confirmation email, and the owner is alerted if a paid booking ever fails to confirm',
+          'Mobile-first pages, pre-rendered for fast loading and search',
+        ],
+        link: { href: 'https://northernoasis-sigma.vercel.app', text: 'Try the live site' },
       },
       {
-        school: 'Northern Michigan University',
-        degree: 'Bachelor of Science in Computer Science, Minor in Mathematics',
-        note: 'Graduated 2026 · GPA 3.70',
-        // Honors and coursework are from public/Resume.pdf
-        honors: ['Dean’s List', 'Michigan Achievement Scholarship'],
-        coursework: [
-          'Artificial Intelligence',
-          'Parallel and Distributed Processing',
-          'Operating Systems',
-          'Data Structures',
-          'Network Programming',
-          'Server-Side Programming',
-          'Linear Algebra',
-          'Probability and Statistics',
+        name: 'Custom Shopify Extensions',
+        slug: 'shopify-extensions',
+        context: 'Built for Getz’s Clothiers',
+        // Facts are from public/Resume.pdf; the code is the public niclindb/Getzs-apps repo.
+        summary:
+          'Getz’s Clothiers needed features that Shopify’s point of sale doesn’t have out of the box, so I built them as React extensions for the store’s staff.',
+        stack: ['React', 'JavaScript', 'Shopify POS', 'Shopify GraphQL', 'Liquid'],
+        highlights: [
+          'An inventory app for moving stock between inventory locations: staff scan barcodes, see changes in real time, and their progress is saved as they go',
+          'Point-of-sale features: automatic discounts, held inventory, real-time product cost look-up and charge-account orders',
+          'Product pricing with barcode label printing',
         ],
+        link: { href: 'https://github.com/niclindb/Getzs-apps', text: 'See the code on GitHub' },
+      },
+      {
+        name: 'Top Ledger',
+        slug: 'top-ledger',
+        // From public/Resume.pdf. The code is the public niclindb/TopLedger repo.
+        summary:
+          'A full-stack sports betting tracker. Users place simulated bets and follow their profit and loss in real time.',
+        stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
+        highlights: [
+          'Live odds and game updates pulled from external sports data APIs',
+          'Sign-in handled by Supabase authentication',
+          'Users and their wagers stored as related tables in PostgreSQL',
+        ],
+        link: { href: 'https://github.com/niclindb/TopLedger', text: 'See the code on GitHub' },
+      },
+      {
+        name: 'Bracelet Studio',
+        slug: 'bracelet-studio',
+        // From Nick (2026-11-04). The source site's name is still to confirm, so
+        // it's left out. Flask and the live link are from Nick (2026-11-06).
+        summary:
+          'A web app for trying out colors on a bracelet pattern. It takes a design from a bracelet-making website and shows a preview of how it looks in different colors.',
+        stack: ['Python', 'Flask'],
+        highlights: [
+          'Generate a random set of colors for the whole pattern',
+          'Swap out just one color and keep the rest',
+          'Change the order the colors appear in',
+          'See every change in the preview straight away',
+        ],
+        link: { href: 'https://bracelet-color-studio.vercel.app', text: 'Try the live site' },
       },
     ],
   },
@@ -103,75 +145,34 @@ export const sections = [
     ],
   },
   {
-    label: 'Web Apps',
-    // Opens this section from a link: niclindb.github.io/#web-apps
-    slug: 'web-apps',
+    label: 'Education',
+    // Opens this section from a link: niclindb.github.io/#education
+    slug: 'education',
     // Asked at the end of the section, next to Email me and Resume
-    contactPrompt: 'Want to hear how one of these was built?',
-    title: 'Web Apps',
-    // Every web app in one place, each with its own stack and links.
-    projects: [
+    contactPrompt: 'Questions about my coursework or research?',
+    title: 'Education',
+    degrees: [
       {
-        name: 'Northern Oasis Camping',
-        slug: 'northern-oasis-camping',
-        context: 'Built for a campsite in Michigan’s Upper Peninsula',
-        // From Nick (2026-11-12), including the live link.
-        summary:
-          'A direct-booking website for a dispersed campsite, so the owner takes reservations without going through a marketplace. Guests pick their dates on one calendar, choose sites and add-ons like canoe rentals and firewood, and pay by card.',
-        stack: ['React', 'TypeScript', 'Vite', 'Stripe', 'Postgres (Neon)', 'Vercel'],
-        highlights: [
-          'Live availability across 5 sites, with per-night limits on rental gear',
-          'Sites are held for 10 minutes during checkout so two guests can’t book the same night',
-          'Stripe handles payments and refunds, and a fully refunded booking cancels itself',
-          'Guests get a confirmation email, and the owner is alerted if a paid booking ever fails to confirm',
-          'Mobile-first pages, pre-rendered for fast loading and search',
-        ],
-        link: { href: 'https://northernoasis-sigma.vercel.app', text: 'Try the live site' },
+        school: 'Michigan State University',
+        degree: 'Master of Science in Computer Science',
+        note: 'Expected May 2028',
       },
       {
-        name: 'Custom Shopify Extensions',
-        slug: 'shopify-extensions',
-        context: 'Built for Getz’s Clothiers',
-        // Facts are from public/Resume.pdf; the code is the public niclindb/Getzs-apps repo.
-        summary:
-          'Getz’s Clothiers needed features that Shopify’s point of sale doesn’t have out of the box, so I built them as React extensions for the store’s staff.',
-        stack: ['React', 'JavaScript', 'Shopify POS', 'Shopify GraphQL', 'Liquid'],
-        highlights: [
-          'An inventory app for moving stock between inventory locations: staff scan barcodes, see changes in real time, and their progress is saved as they go',
-          'Point-of-sale features: automatic discounts, held inventory, real-time product cost look-up and charge-account orders',
-          'Product pricing with barcode label printing',
+        school: 'Northern Michigan University',
+        degree: 'Bachelor of Science in Computer Science, Minor in Mathematics',
+        note: 'Graduated 2026 · GPA 3.70',
+        // Honors and coursework are from public/Resume.pdf
+        honors: ['Dean’s List', 'Michigan Achievement Scholarship'],
+        coursework: [
+          'Artificial Intelligence',
+          'Parallel and Distributed Processing',
+          'Operating Systems',
+          'Data Structures',
+          'Network Programming',
+          'Server-Side Programming',
+          'Linear Algebra',
+          'Probability and Statistics',
         ],
-        link: { href: 'https://github.com/niclindb/Getzs-apps', text: 'See the code on GitHub' },
-      },
-      {
-        name: 'Top Ledger',
-        slug: 'top-ledger',
-        // From public/Resume.pdf. The code is the public niclindb/TopLedger repo.
-        summary:
-          'A full-stack sports betting tracker. Users place simulated bets and follow their profit and loss in real time.',
-        stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
-        highlights: [
-          'Live odds and game updates pulled from external sports data APIs',
-          'Sign-in handled by Supabase authentication',
-          'Users and their wagers stored as related tables in PostgreSQL',
-        ],
-        link: { href: 'https://github.com/niclindb/TopLedger', text: 'See the code on GitHub' },
-      },
-      {
-        name: 'Bracelet Studio',
-        slug: 'bracelet-studio',
-        // From Nick (2026-11-04). The source site's name is still to confirm, so
-        // it's left out. Flask and the live link are from Nick (2026-11-06).
-        summary:
-          'A web app for trying out colors on a bracelet pattern. It takes a design from a bracelet-making website and shows a preview of how it looks in different colors.',
-        stack: ['Python', 'Flask'],
-        highlights: [
-          'Generate a random set of colors for the whole pattern',
-          'Swap out just one color and keep the rest',
-          'Change the order the colors appear in',
-          'See every change in the preview straight away',
-        ],
-        link: { href: 'https://bracelet-color-studio.vercel.app', text: 'Try the live site' },
       },
     ],
   },
