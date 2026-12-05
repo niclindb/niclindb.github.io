@@ -19,12 +19,12 @@ test('offers every bubble as a button', () => {
 
 test('sits each button over its bubble', () => {
   render(<BubbleMenu homes={homes} onSelect={() => {}} />);
-  expect(screen.getByRole('button', { name: 'Web Apps' })).toHaveStyle({
+  expect(screen.getByRole('button', { name: sections[0].label })).toHaveStyle({
     left: '20px', top: '220px', width: '160px', height: '160px',
   });
 });
 
 test('returns focus to the bubble the content went back into', () => {
   render(<BubbleMenu homes={homes} onSelect={() => {}} restoreFocusTo={2} />);
-  expect(screen.getByRole('button', { name: 'Experience' })).toHaveFocus();
+  expect(screen.getByRole('button', { name: sections[2].label })).toHaveFocus();
 });

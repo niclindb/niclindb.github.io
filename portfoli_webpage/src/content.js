@@ -1,8 +1,107 @@
 // Text shown when a bubble is opened, and on the plain HTML fallback page.
 // Order matches the bubble layout in components/bubbles/bubbleGroup.jsx.
-// Web Apps comes first because the live projects are the strongest proof.
+// Education and Skills come first (Nick's call), then the projects and work history.
 
 export const sections = [
+  {
+    label: 'Education',
+    // Opens this section from a link: niclindb.github.io/#education
+    slug: 'education',
+    // Asked at the end of the section, next to Email me and Resume
+    contactPrompt: 'Questions about my coursework or research?',
+    title: 'Education',
+    degrees: [
+      {
+        school: 'Michigan State University',
+        degree: 'Master of Science in Computer Science',
+        note: 'Expected May 2028',
+      },
+      {
+        school: 'Northern Michigan University',
+        degree: 'Bachelor of Science in Computer Science, Minor in Mathematics',
+        note: 'Graduated 2026 · GPA 3.70',
+        // Honors and coursework are from public/Resume.pdf
+        honors: ['Dean’s List', 'Michigan Achievement Scholarship'],
+        coursework: [
+          'Artificial Intelligence',
+          'Parallel and Distributed Processing',
+          'Operating Systems',
+          'Data Structures',
+          'Network Programming',
+          'Server-Side Programming',
+          'Linear Algebra',
+          'Probability and Statistics',
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Skills',
+    // Opens this section from a link: niclindb.github.io/#skills
+    slug: 'skills',
+    // Asked at the end of the section, next to Email me and Resume
+    contactPrompt: 'Want to talk through any of these?',
+    title: 'Skills',
+    // Each skill names where it was used. Getz’s, Top Ledger and the research
+    // job are from public/Resume.pdf (the AVL tree from the earlier resume);
+    // Figma, Node.js, Docker, Python and Java are from Nick; the rest is this
+    // site's own code.
+    groups: [
+      {
+        name: 'Web',
+        items: [
+          { name: 'React', where: 'Shopify extensions at Getz’s Clothiers, and this site' },
+          { name: 'TypeScript', where: 'Top Ledger, a full-stack betting tracker' },
+          { name: 'JavaScript', where: 'Getz’s Shopify tools, and this site' },
+          { name: 'HTML & CSS', where: 'The layout and glass styling of this site' },
+          { name: 'WordPress', where: 'Building and updating client sites at Shumaker Technology Group' },
+          { name: 'Figma', where: 'Turning designs into WordPress sites at Shumaker' },
+          { name: 'Three.js', where: 'The 3D bubbles on this site, with React Three Fiber' },
+        ],
+      },
+      {
+        name: 'Data',
+        items: [
+          { name: 'SQL & PostgreSQL', where: 'Users and wagers as related tables in Top Ledger' },
+          { name: 'Supabase', where: 'Authentication and database for Top Ledger' },
+          { name: 'REST APIs', where: 'Live odds and game data in Top Ledger' },
+        ],
+      },
+      {
+        name: 'Shopify',
+        items: [
+          { name: 'Shopify POS', where: 'Automatic discounts, held inventory and charge-account orders at Getz’s' },
+          { name: 'GraphQL', where: 'Getz’s custom Shopify extensions' },
+          { name: 'Liquid', where: 'Custom point-of-sale features at Getz’s' },
+          { name: 'Node.js', where: 'Getz’s custom Shopify app' },
+        ],
+      },
+      {
+        name: 'Systems & algorithms',
+        items: [
+          { name: 'C++', where: 'The parallel merge sort here, and an AVL tree database' },
+          { name: 'Parallel programming', where: 'The merge sort, and NMU’s Parallel and Distributed Processing course' },
+          { name: 'Data structures', where: 'A self-balancing AVL tree for storing and searching records' },
+          { name: 'ROS 2', where: 'A real-time 3D opponent detector for autonomous racing at MSU, sped up with TensorRT' },
+        ],
+      },
+      {
+        name: 'Tools',
+        items: [
+          { name: 'Docker', where: 'Getz’s custom Shopify app' },
+          { name: 'Git & GitHub', where: 'Version control for this site and my other projects' },
+          { name: 'Vite & Vitest', where: 'Building and testing this site, with tests run on every pull request' },
+        ],
+      },
+      {
+        name: 'Other languages',
+        items: [
+          { name: 'Python', where: 'Most of my personal projects, including Bracelet Studio' },
+          { name: 'Java', where: 'University class projects' },
+        ],
+      },
+    ],
+  },
   {
     label: 'Web Apps',
     // Opens this section from a link: niclindb.github.io/#web-apps
@@ -133,105 +232,6 @@ export const sections = [
         ],
         // The details live with the project in Web Apps, so they aren't repeated here
         link: { href: '#shopify-extensions', text: 'See the Shopify extensions' },
-      },
-    ],
-  },
-  {
-    label: 'Skills',
-    // Opens this section from a link: niclindb.github.io/#skills
-    slug: 'skills',
-    // Asked at the end of the section, next to Email me and Resume
-    contactPrompt: 'Want to talk through any of these?',
-    title: 'Skills',
-    // Each skill names where it was used. Getz’s, Top Ledger and the research
-    // job are from public/Resume.pdf (the AVL tree from the earlier resume);
-    // Figma, Node.js, Docker, Python and Java are from Nick; the rest is this
-    // site's own code.
-    groups: [
-      {
-        name: 'Web',
-        items: [
-          { name: 'React', where: 'Shopify extensions at Getz’s Clothiers, and this site' },
-          { name: 'TypeScript', where: 'Top Ledger, a full-stack betting tracker' },
-          { name: 'JavaScript', where: 'Getz’s Shopify tools, and this site' },
-          { name: 'HTML & CSS', where: 'The layout and glass styling of this site' },
-          { name: 'WordPress', where: 'Building and updating client sites at Shumaker Technology Group' },
-          { name: 'Figma', where: 'Turning designs into WordPress sites at Shumaker' },
-          { name: 'Three.js', where: 'The 3D bubbles on this site, with React Three Fiber' },
-        ],
-      },
-      {
-        name: 'Data',
-        items: [
-          { name: 'SQL & PostgreSQL', where: 'Users and wagers as related tables in Top Ledger' },
-          { name: 'Supabase', where: 'Authentication and database for Top Ledger' },
-          { name: 'REST APIs', where: 'Live odds and game data in Top Ledger' },
-        ],
-      },
-      {
-        name: 'Shopify',
-        items: [
-          { name: 'Shopify POS', where: 'Automatic discounts, held inventory and charge-account orders at Getz’s' },
-          { name: 'GraphQL', where: 'Getz’s custom Shopify extensions' },
-          { name: 'Liquid', where: 'Custom point-of-sale features at Getz’s' },
-          { name: 'Node.js', where: 'Getz’s custom Shopify app' },
-        ],
-      },
-      {
-        name: 'Systems & algorithms',
-        items: [
-          { name: 'C++', where: 'The parallel merge sort here, and an AVL tree database' },
-          { name: 'Parallel programming', where: 'The merge sort, and NMU’s Parallel and Distributed Processing course' },
-          { name: 'Data structures', where: 'A self-balancing AVL tree for storing and searching records' },
-          { name: 'ROS 2', where: 'A real-time 3D opponent detector for autonomous racing at MSU, sped up with TensorRT' },
-        ],
-      },
-      {
-        name: 'Tools',
-        items: [
-          { name: 'Docker', where: 'Getz’s custom Shopify app' },
-          { name: 'Git & GitHub', where: 'Version control for this site and my other projects' },
-          { name: 'Vite & Vitest', where: 'Building and testing this site, with tests run on every pull request' },
-        ],
-      },
-      {
-        name: 'Other languages',
-        items: [
-          { name: 'Python', where: 'Most of my personal projects, including Bracelet Studio' },
-          { name: 'Java', where: 'University class projects' },
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Education',
-    // Opens this section from a link: niclindb.github.io/#education
-    slug: 'education',
-    // Asked at the end of the section, next to Email me and Resume
-    contactPrompt: 'Questions about my coursework or research?',
-    title: 'Education',
-    degrees: [
-      {
-        school: 'Michigan State University',
-        degree: 'Master of Science in Computer Science',
-        note: 'Expected May 2028',
-      },
-      {
-        school: 'Northern Michigan University',
-        degree: 'Bachelor of Science in Computer Science, Minor in Mathematics',
-        note: 'Graduated 2026 · GPA 3.70',
-        // Honors and coursework are from public/Resume.pdf
-        honors: ['Dean’s List', 'Michigan Achievement Scholarship'],
-        coursework: [
-          'Artificial Intelligence',
-          'Parallel and Distributed Processing',
-          'Operating Systems',
-          'Data Structures',
-          'Network Programming',
-          'Server-Side Programming',
-          'Linear Algebra',
-          'Probability and Statistics',
-        ],
       },
     ],
   },
