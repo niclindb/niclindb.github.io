@@ -3,7 +3,7 @@ import './Intro.css';
 // Who Nick is in one line, under the bubbles, so a visitor knows what the
 // site holds before popping anything. Every fact here is from the resume.
 export const INTRO =
-  'CS master’s student at Michigan State. Lately: a booking site for a U.P. campsite, and a 3D detector running in under 6 ms for autonomous racing.';
+  'Web developer and CS master’s student at Michigan State. Recent work: a campsite booking site with card payments, and a race car detector that runs in under 6 ms.';
 
 export default function Intro({ hint = true }) {
   return (
