@@ -8,7 +8,9 @@
   transform: translateX(-50%);
   padding: 14px 22px 12px;
   border-radius: var(--radius);
-  background: var(--glass);
+  /* More solid than --glass, so the hint keeps 4.5:1 even with a dark
+     bubble drifting behind it (WCAG text contrast) */
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);

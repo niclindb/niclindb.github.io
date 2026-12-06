@@ -119,10 +119,24 @@
      as before and lines up with Back */
   margin-right: -22px;
   padding-right: 22px;
-  /* Text fades out at the bottom edge instead of being cut mid-line */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
-  scrollbar-width: thin;
+  /* Text fades out at the bottom edge instead of being cut mid-line. The
+     second layer keeps the scroll bar strip on the right fully opaque, so
+     the bar never fades below its contrast. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 calc(100% - 32px), transparent),
+    linear-gradient(#000, #000);
+  mask-image:
+    linear-gradient(to bottom, #000 calc(100% - 32px), transparent),
+    linear-gradient(#000, #000);
+  -webkit-mask-size: calc(100% - 12px) 100%, 12px 100%;
+  mask-size: calc(100% - 12px) 100%, 12px 100%;
+  -webkit-mask-position: left top, right top;
+  mask-position: left top, right top;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  /* No scrollbar-width here: in Chrome and Edge it switches off the
+     ::-webkit-scrollbar styles and brings back the grey bar. Firefox gets
+     its thin bar from index.css. */
 }
 
 /* A slimmer scroll bar inside the reading column */
