@@ -132,7 +132,7 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
           {/* Every section ends with a way to get in touch, so the last thing a
               reader sees is the next step rather than the end of a list */}
           <aside className="panel__contact" aria-label="Get in touch">
-            <p className="panel__contact-text">Want to talk about this work?</p>
+            <p className="panel__contact-text">{section.contactPrompt ?? 'Want to talk?'}</p>
             <div className="panel__contact-actions">
               <a className="panel__contact-action panel__contact-action--primary" href={`mailto:${EMAIL}`}>
                 Email me

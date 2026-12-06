@@ -11,10 +11,12 @@ test('shows the selected section and its neighbours', () => {
   render(<ContentPanel index={index} onClose={() => {}} onNavigate={onNavigate} />);
   expect(screen.getByRole('heading', { name: 'Web Apps' })).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole('button', { name: /Merge Sort/ }));
-  expect(onNavigate).toHaveBeenCalledWith(at('Merge Sort'), 'next');
-  fireEvent.click(screen.getByRole('button', { name: /Education/ }));
-  expect(onNavigate).toHaveBeenCalledWith(at('Education'), 'prev');
+  const next = (index + 1) % sections.length;
+  const prev = (index - 1 + sections.length) % sections.length;
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${sections[next].label}`) }));
+  expect(onNavigate).toHaveBeenCalledWith(next, 'next');
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`${sections[prev].label}$`) }));
+  expect(onNavigate).toHaveBeenCalledWith(prev, 'prev');
 });
 
 test('wraps around and closes with Back or Escape', () => {
