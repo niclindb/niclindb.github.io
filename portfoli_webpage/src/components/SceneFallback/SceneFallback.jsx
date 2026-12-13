@@ -10,12 +10,14 @@ import './SceneFallback.css';
 export function SceneFallback() {
   return (
     <div className="scene-fallback">
-      <Intro hint={false} />
-      {sections.map((section) => (
-        <section key={section.label} className="scene-fallback__section card">
-          <SectionContent section={section} />
-        </section>
-      ))}
+      <article className="scene-fallback__sheet">
+        <Intro hint={false} />
+        {sections.map((section) => (
+          <section key={section.label} id={section.slug} className="scene-fallback__section">
+            <SectionContent section={section} />
+          </section>
+        ))}
+      </article>
     </div>
   );
 }

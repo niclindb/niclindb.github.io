@@ -37,6 +37,11 @@ export default function Header() {
     },
   ];
 
+  // GitHub and LinkedIn are icon buttons; Resume and Contact Me, the two
+  // links a recruiter wants, sit together as labelled pills
+  const profiles = socialLinks.filter((link) => !link.keepLabel);
+  const actions = socialLinks.filter((link) => link.keepLabel);
+
   return (
     <header className="header">
       <div className="header__content">
@@ -46,31 +51,42 @@ export default function Header() {
         </div>
 
         <nav className="header__nav" aria-label="Links and contact">
-          <ul className="header__social-links">
-            {socialLinks.map((link) => {
-              const isExternal = link.url.startsWith('http');
-              const isPDF = link.url.toLowerCase().endsWith('.pdf');
-              const target = isExternal || isPDF ? '_blank' : '_self';
-              const rel = isExternal || isPDF ? 'noopener noreferrer' : undefined;
-
-              return (
-                <li key={link.name}>
-                  <a
-                    href={link.url}
-                    target={target}
-                    rel={rel}
-                    className={`header__social-link${link.keepLabel ? ' header__social-link--labelled' : ''}`}
-                    aria-label={link.label}
-                    title={link.name}
-                  >
-                    <span className="header__social-icon" aria-hidden="true">
-                      {link.icon}
-                    </span>
-                    <span className="header__social-text">{link.name}</span>
-                  </a>
-                </li>
-              );
-            })}
+          <ul className="header__social-links header__profiles">
+            {profiles.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="header__social-link"
+                  aria-label={link.label}
+                  title={link.name}
+                >
+                  <span className="header__social-icon" aria-hidden="true">
+                    {link.icon}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="header__social-links header__actions">
+            {actions.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="header__social-link header__social-link--labelled"
+                  aria-label={link.label}
+                  title={link.name}
+                >
+                  <span className="header__social-icon" aria-hidden="true">
+                    {link.icon}
+                  </span>
+                  <span className="header__social-text">{link.name}</span>
+                </a>
+              </li>
+            ))}
             <li>
               <ContactMenu />
             </li>
