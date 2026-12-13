@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T03:19:47.545420+00:00",
+  "generatedAt": "2026-12-13T20:13:22.768829+00:00",
   "title": "Design System: Nick Lindberg · Portfolio",
   "extensions": {
     "colorMeta": {
@@ -148,11 +148,15 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Nick's name in the header."
+        "purpose": "Nick's name in the header; the name is not repeated on the page."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Project and job names."
+        "purpose": "Project and job names, and section titles in the homepage index."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one intro line on the homepage, full ink."
       },
       "body": {
         "displayName": "Body",
@@ -200,6 +204,21 @@
         "name": "linked-glow",
         "value": "2.6s ease-out, 0.4s delay",
         "purpose": "Violet wash on a project reached by link."
+      },
+      {
+        "name": "home-in",
+        "value": "0.7s, 0.15s delay, 12px rise",
+        "purpose": "Homepage column rising in once on load."
+      },
+      {
+        "name": "row-light",
+        "value": "0.25s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Index row wash, title colour and arrow slide-in."
+      },
+      {
+        "name": "name-underline",
+        "value": "0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Violet underline drawing in under the header name on header hover."
       }
     ],
     "breakpoints": [
@@ -218,6 +237,18 @@
       {
         "name": "short-landscape",
         "value": "max-height 500px"
+      },
+      {
+        "name": "short-laptop",
+        "value": "landscape and max-height 780px"
+      },
+      {
+        "name": "portrait-stack",
+        "value": "orientation portrait"
+      },
+      {
+        "name": "portrait-narrow",
+        "value": "portrait and max-width 359px"
       }
     ]
   },
@@ -266,9 +297,17 @@
       "name": "Header Bar",
       "kind": "nav",
       "refersTo": "header-bar",
-      "description": "Floating glass header with the name on the left and pill links on the right.",
+      "description": "Floating glass header with the name on the left and pill links on the right; a violet underline draws in under the name on header hover.",
       "html": "<header class=\"ds-header\"><div><p class=\"ds-header-name\">Nick Lindberg</p><p class=\"ds-header-sub\">Software Developer</p></div><nav class=\"ds-header-links\"><a class=\"ds-header-link\" href=\"#\">GitHub</a><a class=\"ds-header-link ds-header-link--primary\" href=\"#\">Resume</a></nav></header>",
-      "css": ".ds-header { font-family: Inter, system-ui, sans-serif; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px 12px 24px; background: rgba(255,255,255,0.62); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.75); border-radius: 20px; box-shadow: 0 12px 40px rgba(45,36,99,0.16); } .ds-header-name { font-family: 'Space Grotesk', Inter, sans-serif; margin: 0; font-size: 1.4rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: #23244d; } .ds-header-sub { margin: 2px 0 0; font-size: 0.85rem; color: #55577f; } .ds-header-links { display: flex; gap: 8px; } .ds-header-link { font-family: Inter, system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; padding: 10px 16px; color: #23244d; } .ds-header-link:hover { background: rgba(109,79,216,0.12); color: #6d4fd8; } .ds-header-link--primary { background: #6d4fd8; color: #fff; } .ds-header-link--primary:hover { background: #5a3ec4; color: #fff; transform: translateY(-1px); } .ds-header-link:focus-visible { outline: 2px solid #6d4fd8; outline-offset: 2px; }"
+      "css": ".ds-header { font-family: Inter, system-ui, sans-serif; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px 12px 24px; background: rgba(255,255,255,0.62); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.75); border-radius: 20px; box-shadow: 0 12px 40px rgba(45,36,99,0.16); } .ds-header-name { position: relative; display: inline-block; font-family: 'Space Grotesk', Inter, sans-serif; margin: 0; font-size: 1.7rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: #23244d; } .ds-header-name::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px; border-radius: 2px; background: #6d4fd8; transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); } .ds-header:hover .ds-header-name::after { transform: scaleX(1); } .ds-header-sub { margin: 2px 0 0; font-size: 0.85rem; color: #55577f; } .ds-header-links { display: flex; gap: 8px; } .ds-header-link { font-family: Inter, system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; padding: 10px 16px; color: #23244d; } .ds-header-link:hover { background: rgba(109,79,216,0.12); color: #6d4fd8; } .ds-header-link--primary { background: #6d4fd8; color: #fff; } .ds-header-link--primary:hover { background: #5a3ec4; color: #fff; transform: translateY(-1px); } .ds-header-link:focus-visible { outline: 2px solid #6d4fd8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Section Index",
+      "kind": "nav",
+      "refersTo": "index-panel",
+      "description": "The homepage menu: one glass panel of section rows, title left, fact right, an arrow on the lit row; rows and bubbles light each other.",
+      "html": "<nav class=\"ds-index\"><ul><li><button type=\"button\" class=\"ds-index-row is-active\"><span class=\"ds-index-title\">Web Apps</span><span class=\"ds-index-fact\">Sites and tools I’ve built</span><svg class=\"ds-index-arrow\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5.5 15.5 10 11 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></li><li><button type=\"button\" class=\"ds-index-row\"><span class=\"ds-index-title\">Skills</span><span class=\"ds-index-fact\">Each with where I used it</span><svg class=\"ds-index-arrow\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5.5 15.5 10 11 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></li><li><button type=\"button\" class=\"ds-index-row\"><span class=\"ds-index-title\">Education</span><span class=\"ds-index-fact\">MS at Michigan State</span><svg class=\"ds-index-arrow\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5.5 15.5 10 11 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></li></ul></nav>",
+      "css": ".ds-index { font-family: Inter, system-ui, sans-serif; max-width: 30rem; padding: 6px; background: rgba(255,255,255,0.82); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.75); border-radius: 20px; box-shadow: 0 12px 40px rgba(45,36,99,0.16); } .ds-index ul { margin: 0; padding: 0; list-style: none; } .ds-index li + li { border-top: 1px solid rgba(109,79,216,0.1); } .ds-index li:has(.is-active), .ds-index li:has(.ds-index-row:hover), .ds-index li:has(.is-active) + li, .ds-index li:has(.ds-index-row:hover) + li { border-top-color: transparent; } .ds-index-row { width: 100%; min-height: 46px; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0,1fr) 18px; align-items: center; gap: 14px; padding: 7px 12px 7px 16px; border: 0; border-radius: 14px; background: transparent; font: inherit; color: #23244d; text-align: left; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-index-title { font-family: 'Space Grotesk', Inter, sans-serif; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-index-fact { justify-self: end; font-size: 0.85rem; color: #55577f; text-align: right; white-space: nowrap; } .ds-index-arrow { width: 18px; height: 18px; color: #5a3ec4; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-index-row.is-active, .ds-index-row:hover { background: rgba(109,79,216,0.12); } .ds-index-row.is-active .ds-index-title, .ds-index-row:hover .ds-index-title { color: #5a3ec4; } .ds-index-row.is-active .ds-index-arrow, .ds-index-row:hover .ds-index-arrow { opacity: 1; transform: none; } .ds-index-row:focus-visible { outline: 2px solid #6d4fd8; outline-offset: 2px; } @media (hover: none) { .ds-index-arrow { opacity: 0.55; transform: none; } }"
     },
     {
       "name": "Home Bubble",
@@ -282,7 +321,8 @@
     "northStar": "Soap Bubbles at Dawn",
     "overview": "The site is a soft, early-morning sky with iridescent soap bubbles floating in it. Each bubble is a section of Nick's work. You pop one, the scene frosts over like you've stepped inside it, and the content rises into place. Everything else (the header, the panels, the buttons) is made of the same frosted glass, so the interface feels like part of the morning rather than something laid on top of it.\n\nThe mood is calm, light and a little playful, never loud. Color comes almost entirely from one violet, used sparingly against cool ink text and translucent white glass. Depth comes from blur and soft violet-tinted shadows, not hard edges. Motion is gentle and physical: things rise, slide and float home, and all of it switches off for visitors who ask for reduced motion.\n\nThe playfulness lives in the scene and the transitions; the content itself is plain and readable. A recruiter skimming a panel should see clear type, short lines and real links, with nothing decorative competing for attention.",
     "keyCharacteristics": [
-      "A 3D dawn sky (`dawn.hdr`, blurred) with iridescent, gently distorting bubbles as the navigation.",
+      "A 3D dawn sky (`dawn.hdr`, blurred) with iridescent, gently distorting bubbles as the playful way into each section.",
+      "A homepage that pairs a frosted section index with a cluster of five bubble sizes; pointing at either lights the other.",
       "Frosted glass on every surface: translucent white, background blur, a thin white edge, a soft violet shadow.",
       "One accent, a mid violet, for actions, chips, list markers and focus rings.",
       "Pills for every button and tag; generous rounded corners on every panel.",
@@ -315,6 +355,7 @@
       "Do keep violet (`#6d4fd8`) the single accent, and use the violet wash for anything secondary.",
       "Do use Space Grotesk 600 for headings and Inter for all reading text, with body line height around 1.65.",
       "Do keep reading columns at or under 620px and touch targets at 44px or more.",
+      "Do pair every bubble with a real, focusable row in the Section Index; the bubbles never carry navigation alone.",
       "Do give every animation a `prefers-reduced-motion` off switch, and use the `cubic-bezier(0.22, 1, 0.36, 1)` ease for entrances."
     ],
     "donts": [

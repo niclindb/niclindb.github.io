@@ -11,7 +11,7 @@ export function SceneFallback() {
   return (
     <div className="scene-fallback">
       <article className="scene-fallback__sheet">
-        <Intro hint={false} />
+        <Intro />
         {sections.map((section) => (
           <section key={section.label} id={section.slug} className="scene-fallback__section">
             <SectionContent section={section} />
@@ -31,6 +31,7 @@ export default class SceneErrorBoundary extends Component {
 
   componentDidCatch(error) {
     console.error('3D scene failed to load, showing fallback:', error);
+    this.props.onError?.();
   }
 
   render() {

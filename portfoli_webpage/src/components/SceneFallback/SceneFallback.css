@@ -21,7 +21,7 @@
 }
 
 /* The intro opens the sheet instead of floating in its own glass */
-.scene-fallback__sheet .intro--static {
+.scene-fallback__sheet .intro {
   max-width: none;
   margin: 0;
   padding: 0;

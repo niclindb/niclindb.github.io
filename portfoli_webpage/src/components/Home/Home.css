@@ -1,0 +1,334 @@
+/* Laid over the 3D scene. Only the text column takes the pointer, so the
+   bubbles and the sky beside it still get clicks and drags. */
+.home {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 112px 16px 32px;
+  pointer-events: none;
+}
+
+.home--away {
+  visibility: hidden;
+}
+
+.home__frame {
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  /* The row takes the text column's height, so the cluster lines up with it */
+  align-content: center;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 64px);
+}
+
+.home__col {
+  align-self: center;
+  padding-left: 24px;
+  pointer-events: auto;
+  animation: home-in 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The bubble cluster is fitted into this box: as tall as the text column,
+   with a floor so the bubbles don't get too small */
+.home__stage {
+  align-self: stretch;
+  min-height: min(42rem, 100%);
+  /* On wide screens the cluster spills into the page gutter for more room */
+  margin-right: calc(-1 * max(0px, (100vw - 1200px) / 2 - 16px));
+}
+
+
+.home__lead {
+  max-width: 26rem;
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.home__index {
+  margin-top: 28px;
+  padding: 6px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.home__index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A faint rule between rows, dropped beside the lit row */
+.home__index li + li {
+  border-top: 1px solid rgba(109, 79, 216, 0.1);
+}
+
+.home__index li:has(.is-active),
+.home__index li:has(.home__row:hover),
+.home__index li:has(.is-active) + li,
+.home__index li:has(.home__row:hover) + li {
+  border-top-color: transparent;
+}
+
+.home__row {
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 12px 7px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home__row-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home__row-fact {
+  justify-self: end;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.home__row-arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-deep);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home__row.is-active,
+.home__row:hover {
+  background: var(--accent-soft);
+}
+
+.home__row.is-active .home__row-title,
+.home__row:hover .home__row-title {
+  color: var(--accent-deep);
+}
+
+.home__row.is-active .home__row-arrow,
+.home__row:hover .home__row-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.home__row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.home__hint {
+  margin: 12px 0 0 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.home__hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  /* No hover on touch screens, so the arrow shows at rest to say rows open */
+  .home__row-arrow {
+    opacity: 0.55;
+    transform: none;
+  }
+
+  .home__hint-pointer {
+    display: none;
+  }
+
+  .home__hint-touch {
+    display: inline;
+  }
+}
+
+/* Side by side there is room to keep each fact on one line */
+@media (orientation: landscape) {
+  .home__row-fact {
+    white-space: nowrap;
+  }
+}
+
+@keyframes home-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Laptops and shorter desktop windows */
+@media (orientation: landscape) and (max-height: 780px) {
+  .home {
+    padding-top: 100px;
+    padding-bottom: 20px;
+  }
+
+  .home__lead {
+    font-size: 1.35rem;
+  }
+
+  .home__index {
+    margin-top: 20px;
+  }
+
+  .home__row {
+    min-height: 44px;
+  }
+}
+
+/* Short landscape phones: name and index only */
+@media (orientation: landscape) and (max-height: 500px) {
+  .home {
+    padding: 64px 12px 8px;
+  }
+
+  .home__frame {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  .home__stage {
+    min-height: 0;
+  }
+
+  .home__col {
+    padding-left: 8px;
+  }
+
+  .home__lead,
+  .home__hint {
+    display: none;
+  }
+
+  .home__index {
+    margin-top: 0;
+    padding: 4px;
+  }
+
+  .home__row {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+
+  .home__row-title {
+    font-size: 1.05rem;
+  }
+
+  .home__row-fact {
+    font-size: 0.8rem;
+  }
+}
+
+/* Phones and tablets held upright: name on top, bubbles in the middle,
+   index at the bottom, all on one screen */
+@media (orientation: portrait) {
+  .home {
+    padding: 100px 12px 16px;
+  }
+
+  .home__frame {
+    align-content: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    max-width: 40rem;
+  }
+
+  .home__col {
+    display: contents;
+  }
+
+  .home__lead,
+  .home__index {
+    pointer-events: auto;
+    animation: home-in 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .home__lead {
+    grid-row: 1;
+    padding: 0 8px;
+  }
+
+  .home__stage {
+    grid-row: 2;
+    min-height: 0;
+    margin-right: 0;
+    margin: 8px 0;
+  }
+
+  .home__index {
+    grid-row: 3;
+    margin-top: 0;
+    padding: 4px;
+  }
+
+  .home__hint {
+    display: none;
+  }
+
+  .home__lead {
+    font-size: clamp(1.2rem, 4.6vw, 1.5rem);
+    line-height: 1.35;
+  }
+
+  .home__row {
+    min-height: 44px;
+    gap: 12px;
+    padding: 6px 12px 6px 14px;
+  }
+
+  .home__row-title {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+  }
+
+  .home__row-fact {
+    font-size: clamp(0.78rem, 2.2vw, 0.88rem);
+  }
+}
+
+/* The narrowest phones: the fact would crowd the title */
+@media (orientation: portrait) and (max-width: 359px) {
+  .home__row-fact {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__col,
+  .home__lead,
+  .home__index {
+    animation: none;
+  }
+
+  .home__row,
+  .home__row-title,
+  .home__row-arrow {
+    transition: none;
+  }
+}

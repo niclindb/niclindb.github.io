@@ -6,6 +6,8 @@
 export const sections = [
   {
     label: 'Web Apps',
+    // One line beside the section in the homepage index
+    fact: 'Sites and tools I’ve built',
     // Opens this section from a link: niclindb.github.io/#web-apps
     slug: 'web-apps',
     // Asked at the end of the section, next to Email me and Resume
@@ -79,6 +81,8 @@ export const sections = [
   },
   {
     label: 'Skills',
+    // One line beside the section in the homepage index
+    fact: 'Each with where I used it',
     // Opens this section from a link: niclindb.github.io/#skills
     slug: 'skills',
     // Asked at the end of the section, next to Email me and Resume
@@ -146,6 +150,8 @@ export const sections = [
   },
   {
     label: 'Education',
+    // One line beside the section in the homepage index
+    fact: 'MS at Michigan State',
     // Opens this section from a link: niclindb.github.io/#education
     slug: 'education',
     // Asked at the end of the section, next to Email me and Resume
@@ -178,6 +184,8 @@ export const sections = [
   },
   {
     label: 'Merge Sort',
+    // One line beside the section in the homepage index
+    fact: 'Parallel C++, with a visualizer',
     // Opens this section from a link: niclindb.github.io/#merge-sort
     slug: 'merge-sort',
     // Asked at the end of the section, next to Email me and Resume
@@ -196,6 +204,8 @@ export const sections = [
   },
   {
     label: 'Experience',
+    // One line beside the section in the homepage index
+    fact: 'Where I’ve worked',
     // Opens this section from a link: niclindb.github.io/#experience
     // (the old #about-me link still works, see deepLink.js)
     slug: 'experience',

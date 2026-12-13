@@ -4,52 +4,65 @@ import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import { sections } from '../../content';
 
-// Bubbles sit in a centred grid: one row on wide screens, three columns on
-// tablets and two on phones. A wide screen that can't fit the whole row
-// splits it into two rows, or three columns if two rows are still too wide.
-// The last row is centred when it isn't full, and the grid shrinks when it's
-// too tall for the screen.
-function gridLayout(aspect, viewWidth, viewHeight, count) {
-  // Width of one row of radius-1 bubbles, plus a margin at each edge
-  const rowWidth = (n) => n * 2.6 - 0.6 + 1.2;
-  let columns = aspect < 0.8 ? 2 : aspect < 1.3 ? 3 : count;
-  if (columns === count && rowWidth(count) > viewWidth) {
-    columns = rowWidth(Math.ceil(count / 2)) <= viewWidth ? Math.ceil(count / 2) : 3;
-  }
-  const rows = Math.ceil(count / columns);
-  let radius = columns === 2 ? 0.8 : 1;
-  let gap = columns === 2 ? 0.4 : 0.6;
-  // Leave room for the header above and the intro line below
-  const room = viewHeight * (columns === 2 ? 0.68 : 0.72);
-  const height = rows * radius * 2 + (rows - 1) * gap;
-  if (height > room) {
-    radius *= room / height;
-    gap *= room / height;
-  }
-  const step = radius * 2 + gap;
-  // The intro under the bubbles is taller than the header above them, so the
-  // grid sits a little above the middle of the screen
-  const top = ((rows - 1) * step) / 2 + viewHeight * 0.03;
+// The bubbles sit in one loose cluster, Web Apps largest with the rest
+// nestled around it, in the order of sections in content.js. Positions are
+// in bubble units (y up); the cluster is scaled to fit the stage, the empty
+// box the homepage leaves for it (see Home.css).
+// Gaps leave room for the drift and the hover swell.
+const SPREAD = 1.12;
+const CLUSTER = [
+  { x: -0.88, y: 1.19, r: 1.6 }, // Web Apps
+  { x: 1.95, y: 1.21, r: 0.9 }, // Skills
+  { x: -2.22, y: -1.54, r: 0.88 }, // Education
+  { x: -0.03, y: -1.93, r: 1.07 }, // Merge Sort
+  { x: 2.15, y: -1.07, r: 0.95 }, // Experience
+].map(({ x, y, r }) => ({ x: x * SPREAD, y: y * SPREAD, r }));
 
-  return Array.from({ length: count }, (_, i) => {
-    const row = Math.floor(i / columns);
-    const inRow = Math.min(columns, count - row * columns);
-    const col = i % columns;
-    return {
-      position: [(col - (inRow - 1) / 2) * step, top - row * step, 0],
-      scale: radius,
-    };
-  });
+const bounds = CLUSTER.reduce(
+  (b, { x, y, r }) => ({
+    left: Math.min(b.left, x - r),
+    right: Math.max(b.right, x + r),
+    bottom: Math.min(b.bottom, y - r),
+    top: Math.max(b.top, y + r),
+  }),
+  { left: Infinity, right: -Infinity, bottom: Infinity, top: -Infinity }
+);
+const CLUSTER_W = bounds.right - bounds.left;
+const CLUSTER_H = bounds.top - bounds.bottom;
+const CLUSTER_CX = (bounds.left + bounds.right) / 2;
+const CLUSTER_CY = (bounds.bottom + bounds.top) / 2;
+
+// Room for the drift and the hover swell, so bubbles stay inside the stage
+const MARGIN = 1;
+
+// stage is the box in screen pixels
+function clusterLayout(box, screen, view) {
+  const unitsPerPixel = view.width / screen.width;
+  const centreX = (box.left + box.width / 2 - screen.width / 2) * unitsPerPixel;
+  const centreY = (screen.height / 2 - (box.top + box.height / 2)) * unitsPerPixel;
+  const scale = Math.min(
+    (box.width * unitsPerPixel) / CLUSTER_W,
+    (box.height * unitsPerPixel) / CLUSTER_H
+  ) * MARGIN;
+
+  return CLUSTER.map(({ x, y, r }) => ({
+    position: [centreX + (x - CLUSTER_CX) * scale, centreY + (y - CLUSTER_CY) * scale, 0],
+    scale: r * scale,
+    // The drift shrinks with the cluster, so small bubbles don't bump
+    drift: scale,
+  }));
 }
 
-export default function BubbleGroup({ onBubbleSelect, selectedBubble, returningBubble, focusedBubble, onLayout }) {
+export default function BubbleGroup({ onBubbleSelect, onBubbleHover, selectedBubble, returningBubble, focusedBubble, onLayout, stage }) {
   const { size, camera, viewport } = useThree();
-  const layout = gridLayout(size.width / size.height, viewport.width, viewport.height, sections.length);
+  // Wait for the homepage to say where the stage is, so the bubbles are
+  // blown up in the right place and at the right size from the start
+  const layout = stage ? clusterLayout(stage, size, viewport) : [];
 
   // Tell the page where each bubble sits on screen, so content can float
   // back to it
   useEffect(() => {
-    if (!onLayout) return;
+    if (!onLayout || !layout.length) return;
     const toScreen = (v) => ({
       x: ((v.x + 1) / 2) * size.width,
       y: ((1 - v.y) / 2) * size.height,
@@ -61,7 +74,7 @@ export default function BubbleGroup({ onBubbleSelect, selectedBubble, returningB
     }));
     // layout is derived from size
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [size.width, size.height, camera, onLayout]);
+  }, [size.width, size.height, camera, onLayout, stage]);
 
   return (
     <>
@@ -69,6 +82,7 @@ export default function BubbleGroup({ onBubbleSelect, selectedBubble, returningB
         <Bubble
           key={index}
           scale={bubble.scale}
+          drift={bubble.drift}
           position={bubble.position}
           index={index}
           phase={index * 1.7}
@@ -77,6 +91,7 @@ export default function BubbleGroup({ onBubbleSelect, selectedBubble, returningB
           isSelected={selectedBubble === index}
           isOtherSelected={selectedBubble !== null && selectedBubble !== index}
           onClick={(origin) => onBubbleSelect(index, origin)}
+          onHoverChange={(over) => onBubbleHover?.(index, over)}
         >
           {sections[index].label}
         </Bubble>

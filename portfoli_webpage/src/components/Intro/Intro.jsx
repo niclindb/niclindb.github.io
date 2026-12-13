@@ -1,20 +1,15 @@
 import './Intro.css';
 
-// Who Nick is in one line, under the bubbles, so a visitor knows what the
-// site holds before popping anything. Every fact here is from the resume.
+// Who Nick is in one line. The homepage shows it beside the section list,
+// and the plain fallback page shows it above the sections. Every fact here
+// is from the resume.
 export const INTRO =
-  'CS master’s student at Michigan State. Lately: a booking site for a U.P. campsite, and a 3D detector running in under 6 ms for autonomous racing.';
+  'Michigan State CS master’s student who builds web apps and systems software.';
 
-export default function Intro({ hint = true }) {
+export default function Intro() {
   return (
-    <div className={`intro${hint ? '' : ' intro--static'}`}>
+    <div className="intro">
       <p className="intro__line">{INTRO}</p>
-      {hint && (
-        <p className="intro__hint">
-          <span className="intro__hint-pointer">Pop a bubble to explore</span>
-          <span className="intro__hint-touch">Tap a bubble to explore</span>
-        </p>
-      )}
     </div>
   );
 }
