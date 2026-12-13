@@ -33,7 +33,11 @@ const CLUSTER_CX = (bounds.left + bounds.right) / 2;
 const CLUSTER_CY = (bounds.bottom + bounds.top) / 2;
 
 // Room for the drift and the hover swell, so bubbles stay inside the stage
-const MARGIN = 1;
+// Big screens have a bigger box, so the cluster fills less of it
+const MARGIN = 0.86;
+const BIG_MARGIN = 0.76;
+const isBig = (screen) =>
+  screen.width >= 1200 && screen.height > 780 && screen.width > screen.height;
 
 // stage is the box in screen pixels
 function clusterLayout(box, screen, view) {
@@ -43,7 +47,7 @@ function clusterLayout(box, screen, view) {
   const scale = Math.min(
     (box.width * unitsPerPixel) / CLUSTER_W,
     (box.height * unitsPerPixel) / CLUSTER_H
-  ) * MARGIN;
+  ) * (isBig(screen) ? BIG_MARGIN : MARGIN);
 
   return CLUSTER.map(({ x, y, r }) => ({
     position: [centreX + (x - CLUSTER_CX) * scale, centreY + (y - CLUSTER_CY) * scale, 0],

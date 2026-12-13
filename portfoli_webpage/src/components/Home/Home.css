@@ -34,9 +34,21 @@
    with a floor so the bubbles don't get too small */
 .home__stage {
   align-self: stretch;
-  min-height: min(42rem, 100%);
-  /* On wide screens the cluster spills into the page gutter for more room */
-  margin-right: calc(-1 * max(0px, (100vw - 1200px) / 2 - 16px));
+  min-height: min(32rem, 100%);
+}
+
+/* Big screens: the box takes all the height under the header and spills
+   into the page gutter, so the cluster can use the room */
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 781px) {
+  .home__frame {
+    align-content: stretch;
+    column-gap: 24px;
+  }
+
+  .home__stage {
+    min-height: 0;
+    margin-right: calc(-1 * max(0px, (100vw - 1200px) / 2 - 16px));
+  }
 }
 
 
@@ -278,7 +290,6 @@
   .home__stage {
     grid-row: 2;
     min-height: 0;
-    margin-right: 0;
     margin: 8px 0;
   }
 
