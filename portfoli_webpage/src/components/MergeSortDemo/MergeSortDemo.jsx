@@ -134,6 +134,15 @@ export default function MergeSortDemo({ initialValues, autoPlay = true }) {
       </div>
 
       <ul className="sort-demo__legend" aria-hidden="true">
+        {/* Hue says which thread, shade says which part of its slice */}
+        <li>
+          <span className="sort-demo__thread-swatches">
+            {Array.from({ length: threads }, (_, t) => (
+              <i key={t} className="sort-demo__swatch" style={{ background: threadColor(t, 0.95) }} />
+            ))}
+          </span>
+          {threads === 1 ? 'The thread' : 'Each color is a thread'}
+        </li>
         <li><i className="sort-demo__swatch sort-demo__swatch--merged" />Merged</li>
         <li><i className="sort-demo__swatch sort-demo__swatch--left" />Left half</li>
         <li><i className="sort-demo__swatch sort-demo__swatch--right" />Right half</li>
@@ -146,7 +155,7 @@ export default function MergeSortDemo({ initialValues, autoPlay = true }) {
           <span><strong>{elapsed}</strong> / {total} steps</span>
           {threads > 1 && (
             <span title={`1 thread takes ${singleThreadTicks} steps`}>
-              <strong>{speedup.toFixed(1)}×</strong> vs 1 thread
+              <strong>{speedup.toFixed(1)}×</strong> fewer steps than 1 thread
             </span>
           )}
         </span>

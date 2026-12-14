@@ -3,7 +3,7 @@ import { Arrow } from '../Icons';
 import { sections } from '../../content';
 import { prefersReducedMotion } from '../../motion';
 import SectionContent from './SectionContent';
-import { EMAIL } from '../ContactMenu/ContactMenu';
+import ContactMenu from '../ContactMenu/ContactMenu';
 import './ContentPanel.css';
 
 const HOME_BUBBLE_SIZE = 180;
@@ -14,8 +14,10 @@ const HOME_BUBBLE_SIZE = 180;
 // can shrink the content into a bubble and float it back there.
 export default function ContentPanel({ index, entrance = 'pop', home, linkedProject = null, onClose, onNavigate }) {
   const section = sections[index];
-  const prev = (index - 1 + sections.length) % sections.length;
-  const next = (index + 1) % sections.length;
+  // The first and last sections have no neighbour on one side, so the list
+  // reads as having an end rather than looping
+  const prev = index > 0 ? index - 1 : null;
+  const next = index < sections.length - 1 ? index + 1 : null;
   const layerRef = useRef(null);
   const panelRef = useRef(null);
   const bubbleRef = useRef(null);
@@ -38,6 +40,25 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
     }
     setClosing(true);
   };
+
+  // Only the reading column scrolls, so scrolling over the frosted space
+  // beside it is passed on to the column instead of doing nothing
+  useEffect(() => {
+    const layer = layerRef.current;
+    const onWheel = (e) => {
+      if (e.ctrlKey) return; // pinch zoom
+      const panel = panelRef.current;
+      if (!panel || panel.contains(e.target)) return;
+      const body = panel.querySelector('.panel__body');
+      const scroller = [body, panel].find(
+        (el) => el && el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY !== 'visible'
+      );
+      const lines = e.deltaMode === 1 ? 16 : 1; // Firefox counts in lines
+      scroller?.scrollBy({ top: e.deltaY * lines, left: 0 });
+    };
+    layer.addEventListener('wheel', onWheel, { passive: true });
+    return () => layer.removeEventListener('wheel', onWheel);
+  }, []);
 
   useEffect(() => {
     if (!closing) return undefined;
@@ -87,9 +108,10 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
       project.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       return;
     }
-    const target = entrance === 'next' ? nextRef.current
+    const heading = panelRef.current?.querySelector('#panel-title');
+    const target = (entrance === 'next' ? nextRef.current
       : entrance === 'prev' ? prevRef.current
-      : panelRef.current?.querySelector('#panel-title');
+      : null) ?? heading;
     target?.focus({ preventScroll: true });
   }, [index, entrance, linkedProject]);
 
@@ -97,14 +119,17 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
     const onKey = (e) => {
       if (closing) return;
       if (e.key === 'Tab') {
-        keepFocusInside(e, layerRef.current);
+        // The header stays usable while a section is open, so Tab cycles
+        // through it and the section together
+        keepFocusInside(e, [document.querySelector('.header'), layerRef.current]);
         return;
       }
       if (e.key === 'Escape') close();
-      // Leave arrow keys alone when they belong to a form control
-      if (e.target.closest?.('input, select, textarea, [contenteditable="true"]')) return;
-      if (e.key === 'ArrowLeft') onNavigate(prev, 'prev');
-      if (e.key === 'ArrowRight') onNavigate(next, 'next');
+      // Leave arrow keys alone when they belong to a form control or to a
+      // group of buttons, like the merge sort's thread and speed pickers
+      if (e.target.closest?.('input, select, textarea, [contenteditable="true"], [role="group"], [role="radiogroup"], .sort-demo')) return;
+      if (e.key === 'ArrowLeft' && prev !== null) onNavigate(prev, 'prev');
+      if (e.key === 'ArrowRight' && next !== null) onNavigate(next, 'next');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -117,7 +142,6 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
         ref={panelRef}
         className={`panel panel--${entrance}`}
         role="dialog"
-        aria-modal="true"
         aria-labelledby="panel-title"
       >
         <button type="button" className="panel__back" onClick={close}>
@@ -146,23 +170,22 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
                 </svg>
                 Resume<span className="visually-hidden"> (PDF, opens in a new tab)</span>
               </a>
-              <a className="panel__contact-action panel__contact-action--primary" href={`mailto:${EMAIL}`}>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M0 3v18h24V3H0zm21.518 2L12 12.713 2.482 5h19.036zM2 19V7.183l10 8.104 10-8.104V19H2z" />
-                </svg>
-                Email me
-              </a>
+              <ContactMenu inSection />
             </div>
           </aside>
         </div>
 
         <nav className="panel__nav" aria-label="Sections">
-          <button ref={prevRef} type="button" onClick={() => onNavigate(prev, 'prev')}>
-            <Arrow direction="left" />{sections[prev].label}
-          </button>
-          <button ref={nextRef} type="button" onClick={() => onNavigate(next, 'next')}>
-            {sections[next].label}<Arrow />
-          </button>
+          {prev !== null && (
+            <button ref={prevRef} type="button" className="panel__nav-prev" onClick={() => onNavigate(prev, 'prev')}>
+              <Arrow direction="left" />{sections[prev].label}
+            </button>
+          )}
+          {next !== null && (
+            <button ref={nextRef} type="button" className="panel__nav-next" onClick={() => onNavigate(next, 'next')}>
+              {sections[next].label}<Arrow />
+            </button>
+          )}
         </nav>
       </article>
       {closing && (
@@ -179,13 +202,13 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
 
 // Tab and Shift+Tab cycle through the open section instead of reaching the
 // hidden page behind it
-function keepFocusInside(e, container) {
-  if (!container) return;
-  const focusable = [...container.querySelectorAll('a[href], button:not([disabled])')];
+function keepFocusInside(e, containers) {
+  const areas = containers.filter(Boolean);
+  const focusable = areas.flatMap((area) => [...area.querySelectorAll('a[href], button:not([disabled])')]);
   if (focusable.length === 0) return;
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-  const inside = container.contains(document.activeElement);
+  const inside = areas.some((area) => area.contains(document.activeElement));
   if (e.shiftKey && (!inside || document.activeElement === first)) {
     e.preventDefault();
     last.focus();

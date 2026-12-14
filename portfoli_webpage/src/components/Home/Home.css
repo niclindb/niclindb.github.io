@@ -63,6 +63,35 @@
   text-wrap: pretty;
 }
 
+.home__intro {
+  margin: 0;
+}
+
+/* What Nick is looking for, in a quiet pill under the intro */
+.home__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.home__status-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .home__index {
   margin-top: 28px;
   padding: 6px;

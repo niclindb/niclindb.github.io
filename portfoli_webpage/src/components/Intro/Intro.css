@@ -22,6 +22,13 @@
   text-wrap: balance;
 }
 
+.intro__status {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--accent-deep);
+}
+
 @media (max-width: 640px) {
   .intro {
     padding: 10px 16px;

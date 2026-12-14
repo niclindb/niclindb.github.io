@@ -7,25 +7,27 @@ const at = (label) => sections.findIndex((s) => s.label === label);
 
 test('shows the selected section and its neighbours', () => {
   const onNavigate = vi.fn();
-  const index = at('Web Apps');
+  const index = at('Skills');
   render(<ContentPanel index={index} onClose={() => {}} onNavigate={onNavigate} />);
-  expect(screen.getByRole('heading', { name: 'Web Apps' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Skills' })).toBeInTheDocument();
 
-  const next = (index + 1) % sections.length;
-  const prev = (index - 1 + sections.length) % sections.length;
+  const next = index + 1;
+  const prev = index - 1;
   fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${sections[next].label}`) }));
   expect(onNavigate).toHaveBeenCalledWith(next, 'next');
   fireEvent.click(screen.getByRole('button', { name: new RegExp(`${sections[prev].label}$`) }));
   expect(onNavigate).toHaveBeenCalledWith(prev, 'prev');
 });
 
-test('wraps around and closes with Back or Escape', () => {
+test('stops at the ends and closes with Back or Escape', () => {
   const onClose = vi.fn();
   const onNavigate = vi.fn();
   render(<ContentPanel index={0} onClose={onClose} onNavigate={onNavigate} />);
 
+  // The first section has nothing before it
   fireEvent.keyDown(window, { key: 'ArrowLeft' });
-  expect(onNavigate).toHaveBeenCalledWith(sections.length - 1, 'prev');
+  expect(onNavigate).not.toHaveBeenCalled();
+  expect(document.querySelector('.panel__nav-prev')).toBeNull();
 
   fireEvent.click(screen.getByRole('button', { name: 'Back' }));
   fireEvent.keyDown(window, { key: 'Escape' });
@@ -137,6 +139,10 @@ test('ends every section with a way to get in touch', () => {
   render(<ContentPanel index={at('Skills')} onClose={() => {}} onNavigate={() => {}} />);
   const contact = screen.getByRole('complementary', { name: 'Get in touch' });
   expect(contact).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', expect.stringMatching(/^mailto:/));
   expect(screen.getByRole('link', { name: /Resume/ })).toHaveAttribute('href', expect.stringMatching(/Resume\.pdf$/));
+  // Email me opens the same panel as the header: the address, Copy, and a mail-app link
+  fireEvent.click(screen.getByRole('button', { name: 'Email me' }));
+  expect(screen.getByText('nicklindberg0@gmail.com')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Copy email' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Open in mail app' })).toHaveAttribute('href', expect.stringMatching(/^mailto:/));
 });

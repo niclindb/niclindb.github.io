@@ -50,6 +50,19 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
         </ul>
       )}
 
+      {/* In the open panel, a quick way to jump to any project */}
+      {section.projects && headingId && (
+        <nav className="card__jump" aria-label="Projects in this section">
+          <ul>
+            {section.projects.map((project) => (
+              <li key={project.slug}>
+                <a href={`#${project.slug}`}>{project.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
       {section.projects && (
         <ul className="card__projects">
           {section.projects.map((project) => (
@@ -65,6 +78,19 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
               <ul className="card__chips card__job-stack" aria-label={`${project.name} tech stack`}>
                 {project.stack.map((item) => <li key={item} className="chip">{item}</li>)}
               </ul>
+              {project.shot && (
+                <img
+                  className="card__shot"
+                  src={`${import.meta.env.BASE_URL}${project.shot.src}-1280.webp`}
+                  srcSet={`${import.meta.env.BASE_URL}${project.shot.src}-640.webp 640w, ${import.meta.env.BASE_URL}${project.shot.src}-1280.webp 1280w`}
+                  sizes="(max-width: 660px) 100vw, 620px"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  alt={project.shot.alt}
+                />
+              )}
               <p className="card__summary">{project.summary}</p>
               <ul className="card__list">
                 {project.highlights.map((item) => <li key={item}>{item}</li>)}
@@ -123,7 +149,9 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
               {item.coursework && (
                 <>
                   <p className="card__subhead">Relevant coursework</p>
-                  <p className="card__coursework">{item.coursework.join(' · ')}</p>
+                  <ul className="card__coursework">
+                    {item.coursework.map((course) => <li key={course}>{course}</li>)}
+                  </ul>
                 </>
               )}
             </li>

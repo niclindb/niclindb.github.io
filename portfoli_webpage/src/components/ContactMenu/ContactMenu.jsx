@@ -9,7 +9,11 @@ const mailIcon = (
   </svg>
 );
 
-export default function ContactMenu() {
+// The header's Contact Me, and the Email me at the end of each section.
+// Both open the same panel with the address, Copy and a mail-app link, so
+// a visitor with no mail app set up still gets the address.
+export default function ContactMenu({ inSection = false }) {
+  const panelId = inSection ? 'contact-panel-section' : 'contact-panel';
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const rootRef = useRef(null);
@@ -56,23 +60,37 @@ export default function ContactMenu() {
   };
 
   return (
-    <div className="contact" ref={rootRef} onKeyDown={onKeyDown}>
-      <button
-        ref={toggleRef}
-        type="button"
-        className="header__social-link header__social-link--primary"
-        aria-expanded={open}
-        aria-controls="contact-panel"
-        aria-label="Contact Nick"
-        title="Contact Me"
-        onClick={() => setOpen((o) => !o)}
-      >
-        <span className="header__social-icon" aria-hidden="true">{mailIcon}</span>
-        <span className="header__social-text">Contact Me</span>
-      </button>
+    <div className={`contact${inSection ? ' contact--section' : ''}`} ref={rootRef} onKeyDown={onKeyDown}>
+      {inSection ? (
+        <button
+          ref={toggleRef}
+          type="button"
+          className="panel__contact-action panel__contact-action--primary"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span aria-hidden="true">{mailIcon}</span>
+          Email me
+        </button>
+      ) : (
+        <button
+          ref={toggleRef}
+          type="button"
+          className="header__social-link header__social-link--primary"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label="Contact Nick"
+          title="Contact Me"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="header__social-icon" aria-hidden="true">{mailIcon}</span>
+          <span className="header__social-text">Contact Me</span>
+        </button>
+      )}
 
       {open && (
-        <div id="contact-panel" className="contact__panel" role="group" aria-label="Contact Nick">
+        <div id={panelId} className="contact__panel" role="group" aria-label="Contact Nick">
           <p className="contact__heading">Best way to reach me</p>
           <p className="contact__email">{EMAIL}</p>
           <div className="contact__actions">

@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useRef } from 'react';
 import { sections } from '../../content';
-import { INTRO } from '../Intro/Intro';
+import { AVAILABILITY, INTRO } from '../Intro/Intro';
 import './Home.css';
 
 // The landing screen around the 3D bubbles: one line about Nick (his name
@@ -29,7 +29,13 @@ const Home = forwardRef(function Home(
     <div className={`home${away ? ' home--away' : ''}`} inert={away}>
       <div className="home__frame">
         <div className="home__col">
-          <p className="home__lead">{INTRO}</p>
+          <div className="home__lead">
+            <p className="home__intro">{INTRO}</p>
+            <p className="home__status">
+              <span className="home__status-dot" aria-hidden="true" />
+              {AVAILABILITY}
+            </p>
+          </div>
 
           <nav className="home__index" aria-label="Sections">
             <ul>

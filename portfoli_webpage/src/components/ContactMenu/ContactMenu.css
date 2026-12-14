@@ -27,6 +27,17 @@
   animation: contact-in 0.18s ease-out;
 }
 
+/* In a section's contact card the panel opens upward, above the button */
+.contact--section .contact__panel {
+  top: auto;
+  bottom: calc(100% + 12px);
+  animation-name: contact-in-up;
+}
+
+@keyframes contact-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
 @keyframes contact-in {
   from { opacity: 0; transform: translateY(-6px); }
 }

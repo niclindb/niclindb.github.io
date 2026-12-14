@@ -72,9 +72,15 @@
   border-radius: 3px;
 }
 
-.sort-demo__swatch--merged { background: hsla(255, 70%, 58%, 0.95); }
-.sort-demo__swatch--left { background: hsla(255, 70%, 58%, 0.5); }
-.sort-demo__swatch--right { background: hsla(255, 70%, 58%, 0.25); }
+/* Shade of a thread's color: neutral ink, since the hue depends on the thread */
+.sort-demo__swatch--merged { background: rgba(35, 36, 77, 0.75); }
+.sort-demo__swatch--left { background: rgba(35, 36, 77, 0.4); }
+.sort-demo__swatch--right { background: rgba(35, 36, 77, 0.2); }
+
+.sort-demo__thread-swatches {
+  display: inline-flex;
+  gap: 2px;
+}
 .sort-demo__swatch--compared { box-shadow: 0 0 0 1.5px rgba(35, 36, 77, 0.3) inset; }
 
 .sort-demo__status {
@@ -140,13 +146,12 @@
   font-size: 0.95rem;
   color: #fff;
   background: var(--accent);
-  box-shadow: 0 4px 14px rgba(109, 79, 216, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .sort-demo__play:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(109, 79, 216, 0.45);
+  background: var(--accent-deep);
 }
 
 /* Secondary actions: text only */
@@ -176,10 +181,8 @@
 }
 
 .sort-demo__setting > span {
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 

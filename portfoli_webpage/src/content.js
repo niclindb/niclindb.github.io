@@ -7,7 +7,7 @@ export const sections = [
   {
     label: 'Web Apps',
     // One line beside the section in the homepage index
-    fact: 'Sites and tools I’ve built',
+    fact: 'Booking site, Shopify POS tools and more',
     // Opens this section from a link: niclindb.github.io/#web-apps
     slug: 'web-apps',
     // Asked at the end of the section, next to Email me and Resume
@@ -31,6 +31,11 @@ export const sections = [
           'Mobile-first pages, pre-rendered for fast loading and search',
         ],
         link: { href: 'https://northernoasis-sigma.vercel.app', text: 'Try the live site' },
+        // Screenshot of the live site's home page, taken 2026-12-13 at 1280x800
+        shot: {
+          src: 'projects/northern-oasis-camping',
+          alt: 'The Northern Oasis Camping home page: a forest lake at dusk, the headline “Quiet forest campsites 7 miles from Marquette” and a Book your stay button',
+        },
       },
       {
         name: 'Custom Shopify Extensions',
@@ -76,13 +81,18 @@ export const sections = [
           'See every change in the preview straight away',
         ],
         link: { href: 'https://bracelet-color-studio.vercel.app', text: 'Try the live site' },
+        // Screenshot of the live site's home page, taken 2026-12-13 at 1280x800
+        shot: {
+          src: 'projects/bracelet-studio',
+          alt: 'The Bracelet Color Studio home page: the headline “Recolor any braceletbook pattern”, a field for a design number, and a sample pattern in pink, cream and blue with its DMC thread colors',
+        },
       },
     ],
   },
   {
     label: 'Skills',
     // One line beside the section in the homepage index
-    fact: 'Each with where I used it',
+    fact: 'React, TypeScript, C++, ROS 2',
     // Opens this section from a link: niclindb.github.io/#skills
     slug: 'skills',
     // Asked at the end of the section, next to Email me and Resume
@@ -205,7 +215,7 @@ export const sections = [
   {
     label: 'Experience',
     // One line beside the section in the homepage index
-    fact: 'Where I’ve worked',
+    fact: 'Shumaker intern, MSU research',
     // Opens this section from a link: niclindb.github.io/#experience
     // (the old #about-me link still works, see deepLink.js)
     slug: 'experience',
