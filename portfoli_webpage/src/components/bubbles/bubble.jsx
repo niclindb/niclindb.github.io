@@ -21,6 +21,7 @@ const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 
 export default function Bubble({
   children,
   scale: baseScale = 1,
+  drift: driftScale = 1,
   position = [0, 0, 0],
   index = 0,
   phase = 0,
@@ -29,6 +30,7 @@ export default function Bubble({
   returning,
   focused,
   onClick,
+  onHoverChange,
   ...props
 }) {
   const [pointerOver, setPointerOver] = useState(false);
@@ -88,8 +90,19 @@ export default function Bubble({
     });
   }, [hidden, hovered, baseScale, api]);
 
+  // The cluster is refitted when the window changes size
+  const lastScale = useRef(baseScale);
+  useEffect(() => {
+    if (lastScale.current === baseScale) return;
+    lastScale.current = baseScale;
+    if (hidden || gone) return;
+    api.start({ scale: hovered ? baseScale * 1.1 : baseScale, config: INFLATE });
+    // only the size change should trigger this
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baseScale]);
+
   // Bubbles drift on the air and their skin wobbles, but each stays near
-  // its spot in the grid. On load they rise up from below. With reduced
+  // its spot in the cluster. On load they rise up from below. With reduced
   // motion they hold still.
   useFrame(({ clock }, delta) => {
     if (reduceMotion) return;
@@ -102,9 +115,9 @@ export default function Bubble({
     const t = clock.elapsedTime + phase;
     if (drift.current) {
       drift.current.position.set(
-        position[0] + Math.sin(t * 0.55) * 0.09 + Math.sin(t * 1.3) * 0.03,
-        position[1] + Math.sin(t * 0.8) * 0.16 + rise,
-        position[2] + Math.sin(t * 0.45) * 0.12
+        position[0] + (Math.sin(t * 0.55) * 0.09 + Math.sin(t * 1.3) * 0.03) * driftScale,
+        position[1] + Math.sin(t * 0.8) * 0.16 * driftScale + rise,
+        position[2] + Math.sin(t * 0.45) * 0.12 * driftScale
       );
       drift.current.rotation.z = Math.sin(t * 0.5) * 0.06;
     }
@@ -135,8 +148,8 @@ export default function Bubble({
       <animated.group
         scale={scale}
         visible={!gone && !isSelected}
-        onPointerOver={(e) => { e.stopPropagation(); setPointerOver(true); document.body.style.cursor = 'pointer'; }}
-        onPointerOut={() => { setPointerOver(false); document.body.style.cursor = ''; }}
+        onPointerOver={(e) => { e.stopPropagation(); setPointerOver(true); onHoverChange?.(true); document.body.style.cursor = 'pointer'; }}
+        onPointerOut={() => { setPointerOver(false); onHoverChange?.(false); document.body.style.cursor = ''; }}
         onClick={handleClick}
       >
         <group ref={body}>

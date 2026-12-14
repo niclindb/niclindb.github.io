@@ -1,4 +1,5 @@
 import MergeSortDemo from '../MergeSortDemo/MergeSortDemo';
+import { Arrow, Star } from '../Icons';
 
 // Body of one section card, shared by the bubble panel and the fallback page.
 export default function SectionContent({ section, headingLevel = 'h2', headingId, linkedProject = null }) {
@@ -30,7 +31,7 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
         <ul className="card__degrees">
           {section.jobs.map((job) => (
             <li key={job.company} className="card__degree">
-              <p className="card__school">{job.company}</p>
+              <SubHeading className="card__project-name">{job.company}</SubHeading>
               <p className="card__degree-name">{job.role}</p>
               <ul className="card__chips card__job-stack" aria-label="Tech stack">
                 {job.stack.map((item) => <li key={item} className="chip">{item}</li>)}
@@ -41,7 +42,7 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
               {job.link && (
                 <a className="card__link" href={job.link.href}>
                   {job.link.text}
-                  <span aria-hidden="true"> →</span>
+                  <Arrow />
                 </a>
               )}
             </li>
@@ -72,7 +73,7 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
                 <a className="card__link" href={project.link.href} target="_blank" rel="noopener noreferrer">
                   {project.link.text}
                   <span className="visually-hidden"> for {project.name}</span>
-                  <span aria-hidden="true"> →</span>
+                  <Arrow />
                 </a>
               )}
             </li>
@@ -111,12 +112,12 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
         <ul className="card__degrees">
           {section.degrees.map((item) => (
             <li key={item.school} className="card__degree">
-              <p className="card__school">{item.school}</p>
+              <SubHeading className="card__project-name">{item.school}</SubHeading>
               <p className="card__degree-name">{item.degree}</p>
               {item.note && <p className="card__degree-note">{item.note}</p>}
               {item.honors && (
                 <ul className="card__honors" aria-label="Honors">
-                  {item.honors.map((honor) => <li key={honor}>{honor}</li>)}
+                  {item.honors.map((honor) => <li key={honor}><Star />{honor}</li>)}
                 </ul>
               )}
               {item.coursework && (
@@ -133,7 +134,7 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
       {section.link && (
         <a className="card__link" href={section.link.href} target="_blank" rel="noopener noreferrer">
           {section.link.text}
-          <span aria-hidden="true"> →</span>
+          <Arrow />
         </a>
       )}
     </>

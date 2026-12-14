@@ -113,12 +113,6 @@ body, html, #root {
   color: var(--ink);
 }
 
-.card__school {
-  margin: 0 0 4px;
-  font-weight: 500;
-  font-size: 1.05rem;
-}
-
 .card__degrees {
   margin: 0;
   padding: 0;
@@ -126,8 +120,8 @@ body, html, #root {
 }
 
 .card__degree + .card__degree {
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
   border-top: 1px solid rgba(35, 36, 77, 0.1);
 }
 
@@ -158,8 +152,16 @@ body, html, #root {
   font-weight: 500;
 }
 
-.card__honors li::before {
-  content: '★ ';
+.card__honors li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-star {
+  width: 15px;
+  height: 15px;
+  flex: none;
   color: var(--accent);
 }
 
@@ -276,10 +278,10 @@ body, html, #root {
   margin: 0;
 }
 
+/* Group labels in Skills share the style of a project's "Built for" line */
 .card__group dt {
-  font-weight: 500;
-  font-size: 0.9rem;
-  margin-bottom: 6px;
+  margin: 0 0 8px;
+  color: var(--ink-soft);
 }
 
 .card__group dd {
@@ -321,8 +323,22 @@ body, html, #root {
   }
 }
 
+.icon-arrow {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.14em;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-arrow--left {
+  transform: scaleX(-1);
+}
+
 .card__link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--accent);
   font-weight: 500;
   text-decoration: none;
@@ -330,6 +346,14 @@ body, html, #root {
 
 .card__link:hover {
   text-decoration: underline;
+}
+
+.card__link:hover .icon-arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-arrow { transition: none; }
 }
 
 @media (max-width: 640px) {

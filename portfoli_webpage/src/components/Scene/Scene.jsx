@@ -10,13 +10,16 @@ const DPR = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coar
   ? [1, 1.5]
   : [1, 2];
 
+// How long to wait for a lost GPU context to come back
+const RESTORE_WAIT_MS = 3000;
+
 // The 3D bubble scene. It's loaded in its own chunk so the header and
 // page text show before three.js has downloaded. paused stops drawing
 // frames while an open section covers it.
 export default function Scene({ paused = false, onContextLost, ...props }) {
   return (
-    // Hidden from screen readers: BubbleMenu offers the same choices as
-    // real buttons
+    // Hidden from screen readers: the homepage index offers the same
+    // choices as real buttons
     // A narrow fov keeps the bubbles round at the edges of the screen
     <Canvas
       camera={{ fov: 35, position: [0, 0, 14] }}
@@ -24,9 +27,19 @@ export default function Scene({ paused = false, onContextLost, ...props }) {
       frameloop={paused ? 'demand' : 'always'}
       aria-hidden="true"
       // If the browser takes the GPU context away (it does on phones short of
-      // memory), the bubbles are gone for good, so hand over to the plain page
+      // memory, or when the GPU resets), three.js asks for it back. Wait a
+      // moment for it to return; only if it doesn't are the bubbles gone for
+      // good, and the plain page takes over.
       onCreated={({ gl }) => {
-        gl.domElement.addEventListener('webglcontextlost', () => onContextLost?.(), { once: true });
+        const canvas = gl.domElement;
+        let giveUp;
+        canvas.addEventListener('webglcontextlost', () => {
+          clearTimeout(giveUp);
+          giveUp = setTimeout(() => onContextLost?.(), RESTORE_WAIT_MS);
+        });
+        canvas.addEventListener('webglcontextrestored', () => {
+          clearTimeout(giveUp);
+        });
       }}
     >
       <ambientLight intensity={0.3} />

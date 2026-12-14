@@ -1,12 +1,11 @@
 import Header from './components/Header/Header'
 import ContentPanel from './components/ContentPanel/ContentPanel'
 import SceneErrorBoundary, { SceneFallback } from './components/SceneFallback/SceneFallback'
-import Intro from './components/Intro/Intro'
 import PopOverlay from './components/PopOverlay/PopOverlay'
-import BubbleMenu from './components/BubbleMenu/BubbleMenu'
+import Home from './components/Home/Home'
 import { sections } from './content';
 import { parseHash, syncHash } from './deepLink';
-import { lazy, Suspense, useState, useCallback, useEffect, useRef } from 'react';
+import { lazy, Suspense, useState, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import './App.css';
 
 const Scene = lazy(() => import('./components/Scene/Scene'));
@@ -32,6 +31,11 @@ export default function App() {
   // The browser dropped the 3D scene (e.g. a phone ran short of GPU memory),
   // so the plain version of the page is shown instead
   const [sceneLost, setSceneLost] = useState(false);
+  // The bubble under the pointer, which lights its row in the index
+  const [hoveredBubble, setHoveredBubble] = useState(null);
+  // The box the homepage leaves for the bubble cluster, in screen pixels
+  const [stage, setStage] = useState(null);
+  const stageRef = useRef(null);
   const selectedRef = useRef(selectedBubble);
   selectedRef.current = selectedBubble;
 
@@ -39,6 +43,7 @@ export default function App() {
   const handleBubbleSelect = useCallback((index, origin) => {
     setSelectedBubble(index);
     setFocusedBubble(null);
+    setHoveredBubble(null);
     setShowPanel(false);
     setEntrance('pop');
     setReturningBubble(null);
@@ -89,6 +94,32 @@ export default function App() {
   }, []);
 
   const handleLayout = useCallback((homes) => setBubbleHomes(homes), []);
+  const handleBubbleHover = useCallback((index, over) => {
+    setHoveredBubble((current) => (over ? index : current === index ? null : current));
+  }, []);
+
+  // Measure the stage now and whenever it changes size, so the cluster fits it
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const box = el.getBoundingClientRect();
+      const main = el.closest('.app__main').getBoundingClientRect();
+      setStage((prev) => {
+        const next = { left: box.left - main.left, top: box.top - main.top, width: box.width, height: box.height };
+        const same = prev && ['left', 'top', 'width', 'height'].every((k) => Math.abs(prev[k] - next[k]) < 0.5);
+        return same ? prev : next;
+      });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [sceneLost]);
   const handleBurst = useCallback(() => setShowPanel(true), []);
   const handlePopDone = useCallback(() => setPop(null), []);
   const handleSceneLost = useCallback(() => setSceneLost(true), []);
@@ -99,7 +130,7 @@ export default function App() {
 
       <main className="app__main">
         {sceneLost ? <SceneFallback /> : (
-        <SceneErrorBoundary>
+        <SceneErrorBoundary onError={handleSceneLost}>
           <Suspense fallback={null}>
             <Scene
               // Nothing moves behind an open section, so skip drawing it
@@ -108,20 +139,22 @@ export default function App() {
               selectedBubble={selectedBubble}
               returningBubble={returningBubble}
               focusedBubble={focusedBubble}
+              onBubbleHover={handleBubbleHover}
+              stage={stage}
               onLayout={handleLayout}
               onContextLost={handleSceneLost}
             />
           </Suspense>
 
-          {selectedBubble === null && (
-            <BubbleMenu
-              homes={bubbleHomes}
-              onSelect={handleBubbleSelect}
-              onFocusChange={setFocusedBubble}
-              restoreFocusTo={returningBubble}
-            />
-          )}
-          {selectedBubble === null && <Intro />}
+          <Home
+            ref={stageRef}
+            away={selectedBubble !== null}
+            homes={bubbleHomes}
+            onSelect={handleBubbleSelect}
+            activeIndex={hoveredBubble ?? focusedBubble}
+            onRowHover={setFocusedBubble}
+            restoreFocusTo={returningBubble}
+          />
           {selectedBubble !== null && showPanel && (
             <ContentPanel
               index={selectedBubble}
