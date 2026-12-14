@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Arrow } from '../Icons';
 import { sections } from '../../content';
+import { parseHash } from '../../deepLink';
 import { prefersReducedMotion } from '../../motion';
 import SectionContent from './SectionContent';
 import ContactMenu from '../ContactMenu/ContactMenu';
@@ -49,25 +50,6 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
     }
     setClosing(true);
   };
-
-  // Only the reading column scrolls, so scrolling over the frosted space
-  // beside it is passed on to the column instead of doing nothing
-  useEffect(() => {
-    const layer = layerRef.current;
-    const onWheel = (e) => {
-      if (e.ctrlKey) return; // pinch zoom
-      const panel = panelRef.current;
-      if (!panel || panel.contains(e.target)) return;
-      const body = panel.querySelector('.panel__body');
-      const scroller = [body, panel].find(
-        (el) => el && el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY !== 'visible'
-      );
-      const lines = e.deltaMode === 1 ? 16 : 1; // Firefox counts in lines
-      scroller?.scrollBy({ top: e.deltaY * lines, left: 0 });
-    };
-    layer.addEventListener('wheel', onWheel, { passive: true });
-    return () => layer.removeEventListener('wheel', onWheel);
-  }, []);
 
   useEffect(() => {
     if (!closing) return undefined;
@@ -134,9 +116,9 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
         return;
       }
       if (e.key === 'Escape') close();
-      // Leave arrow keys alone when they belong to a form control or to a
-      // group of buttons, like the merge sort's thread and speed pickers
-      if (e.target.closest?.('input, select, textarea, [contenteditable="true"], [role="group"], [role="radiogroup"], .sort-demo')) return;
+      // Leave arrow keys alone when they belong to a form control, a group of
+      // buttons like the merge sort's pickers, or a link the reader is on
+      if (e.target.closest?.('a, input, select, textarea, [contenteditable="true"], [role="group"], [role="radiogroup"], .sort-demo')) return;
       if (e.key === 'ArrowLeft' && prev !== null) onNavigate(prev, 'prev');
       if (e.key === 'ArrowRight' && next !== null) onNavigate(next, 'next');
     };
@@ -144,8 +126,29 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // Links between projects (the Web Apps jump list, or Experience pointing at
+  // the Shopify extensions) replace the address instead of adding to the
+  // history, so Back still closes the section rather than stepping back
+  // through every project that was visited
+  const followInSiteLink = (e) => {
+    const anchor = e.target.closest?.('a[href^="#"]');
+    if (!anchor || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const href = anchor.getAttribute('href');
+    const link = parseHash(href);
+    if (!link) return;
+    e.preventDefault();
+    window.history.replaceState(window.history.state, '', href);
+    if (link.index === index && link.project) {
+      const project = panelRef.current?.querySelector(`#project-${link.project}`);
+      project?.querySelector('.card__project-name')?.focus({ preventScroll: true });
+      project?.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      return;
+    }
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  };
+
   return (
-    <div ref={layerRef} className="panel-layer">
+    <div ref={layerRef} className="panel-layer" onClick={followInSiteLink}>
       {/* A few glass bubbles drifting in the space beside the text, so the
           inside of a bubble still feels like part of the bubble world */}
       <div className="panel-layer__drift" aria-hidden="true">

@@ -97,6 +97,12 @@
   background: #5a3ec4;
 }
 
+.contact__note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
 .contact__status {
   position: absolute;
   width: 1px;

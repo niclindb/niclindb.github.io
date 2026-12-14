@@ -146,3 +146,34 @@ test('ends every section with a way to get in touch', () => {
   expect(screen.getByRole('button', { name: 'Copy email' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Open in mail app' })).toHaveAttribute('href', expect.stringMatching(/^mailto:/));
 });
+
+test('links between projects replace the address, so Back still goes home', () => {
+  window.history.replaceState(null, '', '/#web-apps');
+  const start = window.history.length;
+  const onHash = vi.fn();
+  window.addEventListener('hashchange', onHash);
+  Element.prototype.scrollIntoView = vi.fn();
+
+  render(<ContentPanel index={at('Web Apps')} onClose={() => {}} onNavigate={() => {}} />);
+  const jump = screen.getByRole('navigation', { name: 'Projects in this section' });
+  fireEvent.click(jump.querySelector('a[href="#top-ledger"]'));
+  expect(window.location.hash).toBe('#top-ledger');
+  expect(window.history.length).toBe(start);
+  // Same section: scrolls there without reopening it
+  expect(onHash).not.toHaveBeenCalled();
+  window.removeEventListener('hashchange', onHash);
+});
+
+test('a link to another section opens it without a new history entry', () => {
+  window.history.replaceState(null, '', '/#experience');
+  const start = window.history.length;
+  const onHash = vi.fn();
+  window.addEventListener('hashchange', onHash);
+
+  render(<ContentPanel index={at('Experience')} onClose={() => {}} onNavigate={() => {}} />);
+  fireEvent.click(screen.getByRole('link', { name: /See the Shopify extensions/ }));
+  expect(window.location.hash).toBe('#shopify-extensions');
+  expect(window.history.length).toBe(start);
+  expect(onHash).toHaveBeenCalledTimes(1);
+  window.removeEventListener('hashchange', onHash);
+});

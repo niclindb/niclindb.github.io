@@ -56,6 +56,8 @@ export const sections = [
       {
         name: 'Top Ledger',
         slug: 'top-ledger',
+        // Nick confirmed both of these are personal projects (2026-12-13)
+        context: 'Personal project',
         // From public/Resume.pdf. The code is the public niclindb/TopLedger repo.
         summary:
           'A full-stack sports betting tracker. Users place simulated bets and follow their profit and loss in real time.',
@@ -70,6 +72,7 @@ export const sections = [
       {
         name: 'Bracelet Studio',
         slug: 'bracelet-studio',
+        context: 'Personal project',
         // From Nick (2026-11-04). The source site's name is still to confirm, so
         // it's left out. Flask and the live link are from Nick (2026-11-06).
         summary:
@@ -150,6 +153,8 @@ export const sections = [
     // job are from public/Resume.pdf (the AVL tree from the earlier resume);
     // Figma, Node.js, Docker, Python and Java are from Nick; the rest is this
     // site's own code.
+    // Systems comes second so C++ and ROS 2, named on the homepage, show
+    // without scrolling
     groups: [
       {
         name: 'Web',
@@ -159,6 +164,13 @@ export const sections = [
           { name: 'JavaScript', where: 'Getz’s Shopify tools, and this site' },
           { name: 'WordPress & Figma', where: 'Building client sites from Figma designs at Shumaker Technology Group' },
           { name: 'Three.js', where: 'The 3D bubbles on this site, with React Three Fiber' },
+        ],
+      },
+      {
+        name: 'Systems & algorithms',
+        items: [
+          { name: 'C++', where: 'The parallel merge sort here, and a self-balancing AVL tree for storing and searching records' },
+          { name: 'ROS 2', where: 'A real-time 3D opponent detector for autonomous racing at MSU, sped up with TensorRT' },
         ],
       },
       {
@@ -174,13 +186,6 @@ export const sections = [
           { name: 'Shopify POS & Liquid', where: 'Automatic discounts, held inventory and charge-account orders at Getz’s' },
           { name: 'GraphQL', where: 'Getz’s custom Shopify extensions' },
           { name: 'Node.js', where: 'Getz’s custom Shopify app' },
-        ],
-      },
-      {
-        name: 'Systems & algorithms',
-        items: [
-          { name: 'C++', where: 'The parallel merge sort here, and a self-balancing AVL tree for storing and searching records' },
-          { name: 'ROS 2', where: 'A real-time 3D opponent detector for autonomous racing at MSU, sped up with TensorRT' },
         ],
       },
       {

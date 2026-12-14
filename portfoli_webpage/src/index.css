@@ -6,7 +6,7 @@
   --ink: #23244d;
   --ink-soft: #55577f;
   --accent: #6d4fd8;
-  --accent-deep: #5a3ec4;
+  --accent-deep: #5236bd;
   --accent-soft: rgba(109, 79, 216, 0.12);
   --glass: rgba(255, 255, 255, 0.62);
   --glass-strong: rgba(255, 255, 255, 0.82);
@@ -138,6 +138,8 @@ body, html, #root {
 }
 
 .card__coursework {
+  display: flex;
+  flex-wrap: wrap;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -147,7 +149,9 @@ body, html, #root {
 /* Courses run on as one line, with the dot between them kept at the end of
    a line rather than starting the next one */
 .card__coursework li {
-  display: inline;
+  /* A course name never splits across two lines; the list wraps between
+     names instead */
+  white-space: nowrap;
 }
 
 .card__coursework li:not(:last-child)::after {
@@ -226,6 +230,17 @@ body, html, #root {
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow);
   background: var(--glass);
+}
+
+/* On wider screens a shorter crop from the top of the page, so the
+   screenshot supports the text instead of filling the screen */
+@media (min-width: 720px) {
+  .card__shot {
+    aspect-ratio: auto;
+    height: 280px;
+    object-fit: cover;
+    object-position: top;
+  }
 }
 
 /* The projects in Web Apps, listed under the title as jump links */
@@ -317,6 +332,8 @@ body, html, #root {
   margin: 0 0 16px;
   text-wrap: pretty;
   padding-left: 1.2em;
+  /* Set here, so every list gets the same hollow bullet however deep it sits */
+  list-style-type: circle;
   color: var(--ink-soft);
 }
 
@@ -328,10 +345,22 @@ body, html, #root {
   margin: 0;
 }
 
-/* Group labels in Skills share the style of a project's "Built for" line */
+/* Group names in Skills are small headings, so each group reads as a set
+   rather than the names reading as stray words */
 .card__group dt {
-  margin: 0 0 8px;
-  color: var(--ink-soft);
+  margin: 0 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(35, 36, 77, 0.1);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.card__group:first-child dt {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .card__group dd {

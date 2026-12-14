@@ -118,12 +118,14 @@ export default function MergeSortDemo({ initialValues, autoPlay = true }) {
       >
         {frame.values.map((value, i) => {
           const role = roles[i];
-          let background = 'rgba(35, 36, 77, 0.16)';
+          // Bars no thread is working on are outlined only, so they can't
+          // be mistaken for the light shade of a right half
+          let background = 'transparent';
+          const classes = ['sort-demo__bar'];
           if (frame.phase === 'done') background = 'var(--accent)';
           else if (role.thread !== null) {
             background = threadColor(role.thread, role.winner ? 1 : PART_ALPHA[role.part]);
-          }
-          const classes = ['sort-demo__bar'];
+          } else classes.push('sort-demo__bar--idle');
           if (role.compared) classes.push('sort-demo__bar--compared');
           if (role.winner) classes.push('sort-demo__bar--winner');
           if (role.splitStart) classes.push('sort-demo__bar--split');
@@ -143,10 +145,13 @@ export default function MergeSortDemo({ initialValues, autoPlay = true }) {
           </span>
           {threads === 1 ? 'The thread' : 'Each color is a thread'}
         </li>
-        <li><i className="sort-demo__swatch sort-demo__swatch--merged" />Merged</li>
-        <li><i className="sort-demo__swatch sort-demo__swatch--left" />Left half</li>
-        <li><i className="sort-demo__swatch sort-demo__swatch--right" />Right half</li>
-        <li><i className="sort-demo__swatch sort-demo__swatch--compared" />Compared</li>
+        {/* The parts are shown in the first thread's color at the same shades
+            the bars use, so the legend reads straight onto the chart */}
+        <li><i className="sort-demo__swatch" style={{ background: threadColor(0, PART_ALPHA.merged) }} />Merged</li>
+        <li><i className="sort-demo__swatch" style={{ background: threadColor(0, PART_ALPHA.left) }} />Left half</li>
+        <li><i className="sort-demo__swatch" style={{ background: threadColor(0, PART_ALPHA.right) }} />Right half</li>
+        <li><i className="sort-demo__swatch sort-demo__swatch--idle" />Waiting</li>
+        <li><i className="sort-demo__swatch sort-demo__swatch--compared" style={{ background: threadColor(0, PART_ALPHA.left) }} />Compared</li>
       </ul>
 
       <figcaption className="sort-demo__status">

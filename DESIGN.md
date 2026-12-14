@@ -6,7 +6,7 @@ colors:
   ink-soft: "#55577f"
   ink-panel: "#34365f"
   violet: "#6d4fd8"
-  violet-deep: "#5a3ec4"
+  violet-deep: "#5236bd"
   violet-wash: "rgba(109, 79, 216, 0.12)"
   glass: "rgba(255, 255, 255, 0.62)"
   glass-strong: "rgba(255, 255, 255, 0.82)"
@@ -168,6 +168,7 @@ A cool, low-contrast morning palette: deep indigo ink, translucent white glass a
 - **Display** (600, clamp(1.9rem, 4vw, 2.5rem), 1.2): the section title at the top of an open panel.
 - **Headline** (600, 1.7rem, 1.2, -0.02em; 1.15rem on phones and short landscape screens): Nick's name in the header. The name lives only in the header, never repeated on the page.
 - **Lead** (Atkinson Hyperlegible Next 500, 1.55rem, 1.4, -0.01em; 1.35rem on short laptop windows, clamp(1.2rem, 4.6vw, 1.5rem) in portrait): the one intro line on the homepage, full ink, 26rem max.
+- **Availability** (Atkinson Hyperlegible Next 500, 1rem, 1.4, deep violet #331b78): one plain line 10px under the Lead saying what Nick is looking for. No pill, dot or card; it sits straight on the sky, so it uses a deeper violet than the accent to keep 4.5:1.
 - **Title** (600, 1.2rem, 1.3): project and job names inside a section, and the section titles in the homepage index (-0.01em there).
 - **Body** (400, 1.075rem, 1.65): panel text, in a column no wider than 620px.
 - **Label** (500, 0.85–0.95rem): buttons, chips, subheads, the subtitle, the homepage hint line. Index facts use the same size at 400 in Dusk Ink.

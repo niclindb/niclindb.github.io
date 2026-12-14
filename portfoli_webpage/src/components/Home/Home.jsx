@@ -32,7 +32,6 @@ const Home = forwardRef(function Home(
           <div className="home__lead">
             <p className="home__intro">{INTRO}</p>
             <p className="home__status">
-              <span className="home__status-dot" aria-hidden="true" />
               {AVAILABILITY}
             </p>
           </div>

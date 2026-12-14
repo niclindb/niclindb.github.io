@@ -1,6 +1,16 @@
 import ContactMenu from '../ContactMenu/ContactMenu';
 import './Header.css';
 
+// The name goes home, as on most sites: with a section open it closes it the
+// same way the browser's Back does, without reloading the page
+const goHome = (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  if (!window.location.hash) return;
+  window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
+};
+
 export default function Header() {
   const socialLinks = [
     { 
@@ -37,7 +47,7 @@ export default function Header() {
     },
   ];
 
-  // GitHub and LinkedIn are icon buttons; Resume and Contact Me, the two
+  // GitHub and LinkedIn are icon buttons; Resume and Email me, the two
   // links a recruiter wants, sit together as labelled pills
   const profiles = socialLinks.filter((link) => !link.keepLabel);
   const actions = socialLinks.filter((link) => link.keepLabel);
@@ -46,7 +56,9 @@ export default function Header() {
     <header className="header">
       <div className="header__content">
         <div className="header__title">
-          <h1 className="header__name">Nick Lindberg</h1>
+          <h1 className="header__name">
+            <a className="header__home" href={import.meta.env.BASE_URL} onClick={goHome}>Nick Lindberg</a>
+          </h1>
           <p className="header__subtitle">Software Developer</p>
         </div>
 

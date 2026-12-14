@@ -9,13 +9,15 @@ const mailIcon = (
   </svg>
 );
 
-// The header's Contact Me, and the Email me at the end of each section.
+// The header's Email me, and the Email me at the end of each section.
 // Both open the same panel with the address, Copy and a mail-app link, so
 // a visitor with no mail app set up still gets the address.
 export default function ContactMenu({ inSection = false }) {
   const panelId = inSection ? 'contact-panel-section' : 'contact-panel';
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Set when the clipboard is refused and the address is selected instead
+  const [selected, setSelected] = useState(false);
   const rootRef = useRef(null);
   const toggleRef = useRef(null);
   const copyRef = useRef(null);
@@ -47,6 +49,7 @@ export default function ContactMenu({ inSection = false }) {
       range.selectNodeContents(rootRef.current.querySelector('.contact__email'));
       window.getSelection().removeAllRanges();
       window.getSelection().addRange(range);
+      setSelected(true);
     }
   };
 
@@ -80,18 +83,18 @@ export default function ContactMenu({ inSection = false }) {
           className="header__social-link header__social-link--primary"
           aria-expanded={open}
           aria-controls={panelId}
-          aria-label="Contact Nick"
-          title="Contact Me"
+          aria-label="Email me"
+          title="Email me"
           onClick={() => setOpen((o) => !o)}
         >
           <span className="header__social-icon" aria-hidden="true">{mailIcon}</span>
-          <span className="header__social-text">Contact Me</span>
+          <span className="header__social-text">Email me</span>
         </button>
       )}
 
       {open && (
         <div id={panelId} className="contact__panel" role="group" aria-label="Contact Nick">
-          <p className="contact__heading">Best way to reach me</p>
+          <p className="contact__heading">Email me</p>
           <p className="contact__email">{EMAIL}</p>
           <div className="contact__actions">
             <button ref={copyRef} type="button" className="contact__action contact__action--primary" onClick={copy}>
@@ -101,7 +104,7 @@ export default function ContactMenu({ inSection = false }) {
               Open in mail app
             </a>
           </div>
-          <p className="contact__status" role="status">{copied ? 'Email address copied' : ''}</p>
+          <p className={selected && !copied ? 'contact__note' : 'contact__status'} role="status">{copied ? 'Email address copied' : selected ? 'Address selected. Press ⌘C or Ctrl+C to copy it.' : ''}</p>
         </div>
       )}
     </div>

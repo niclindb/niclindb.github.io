@@ -8,7 +8,7 @@
      and long sections */
   align-items: flex-start;
   justify-content: center;
-  padding: 112px 20px 32px;
+  padding: 112px 0 0;
   box-sizing: border-box;
   /* Thin enough frost that the blurred bubble scene still glows through,
      with a soft iridescent light where the title sits */
@@ -66,11 +66,19 @@
 .panel {
   position: relative;
   width: 100%;
-  max-width: 620px;
   max-height: 100%;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  /* The whole section scrolls as one page, with the scroll bar at the edge
+     of the screen and the text in a 620px column down the middle, so the
+     wheel works anywhere and nothing hides inside a smaller box */
+  padding: 0 max(20px, calc(50% - 310px)) 32px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   line-height: 1.65;
   font-size: 1.075rem;
   color: var(--ink);
@@ -152,36 +160,7 @@
 }
 
 .panel__body {
-  overflow-y: auto;
-  min-height: 0;
-  /* Room to scroll the last lines clear of the fade below */
-  padding-bottom: 24px;
-  /* Text fades out at the bottom edge instead of being cut mid-line. The
-     second layer keeps the scroll bar strip on the right fully opaque, so
-     the bar never fades below its contrast. */
-  -webkit-mask-image:
-    linear-gradient(to bottom, #000 calc(100% - 32px), transparent),
-    linear-gradient(#000, #000);
-  mask-image:
-    linear-gradient(to bottom, #000 calc(100% - 32px), transparent),
-    linear-gradient(#000, #000);
-  -webkit-mask-size: calc(100% - 12px) 100%, 12px 100%;
-  mask-size: calc(100% - 12px) 100%, 12px 100%;
-  -webkit-mask-position: left top, right top;
-  mask-position: left top, right top;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  /* No scrollbar-width here: in Chrome and Edge it switches off the
-     ::-webkit-scrollbar styles and brings back the grey bar. Firefox gets
-     its thin bar from index.css. */
-}
-
-/* The scroll bar sits in a gutter to the right of the text, not over it */
-@media (min-width: 720px) {
-  .panel__body {
-    margin-right: -28px;
-    padding-right: 28px;
-  }
+  flex-shrink: 0;
 }
 
 /* The sign-off at the end of every section: a frosted card with the
@@ -339,71 +318,44 @@
 
 @media (max-width: 640px) {
   .panel-layer {
-    padding: 88px 18px 24px;
+    padding-top: 88px;
+  }
+
+  .panel {
+    padding: 0 18px 28px;
   }
 }
 
 /* Short landscape phones: the header is slimmer, so start higher */
 @media (max-height: 500px) {
   .panel-layer {
-    padding: 74px 24px 20px;
+    padding-top: 74px;
   }
 }
 
-/* On phones and short screens the whole section scrolls as one, below the
-   header, so the text gets the full screen instead of a small box. Back
-   stays in reach as you read. */
-@media (max-width: 640px), (max-height: 500px) {
-  .panel-layer {
-    padding-left: 0;
-    padding-right: 0;
-  }
+/* Back stays in reach as you read: it sticks to the top, on a frosted strip
+   the full width of the screen so the text scrolling under it doesn't show
+   beside the button */
+.panel__back {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-top: 0;
+  background: var(--glass-strong);
+  box-shadow: 0 2px 10px rgba(45, 36, 99, 0.1);
+}
 
-  .panel {
-    padding: 0 18px 28px;
-    overflow-y: auto;
-    /* The full-width strip behind Back is wider than the padded column, so
-       without this it adds a sideways scroll bar along the bottom */
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-    /* Text fades out at the bottom edge instead of being cut off */
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
-  }
-
-  .panel__body {
-    flex-shrink: 0;
-    overflow: visible;
-    padding-bottom: 0;
-    margin-right: 0;
-    padding-right: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .panel__back {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    margin-top: 0;
-    background: var(--glass-strong);
-    box-shadow: 0 2px 10px rgba(45, 36, 99, 0.1);
-  }
-
-  /* A frosted strip the full width of the screen behind Back, so the text
-     scrolling underneath doesn't show through beside the button */
-  .panel__back::before {
-    content: '';
-    position: absolute;
-    top: -6px;
-    bottom: -10px;
-    left: -18px;
-    width: 100vw;
-    z-index: -1;
-    background: rgba(246, 243, 253, 0.97);
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
-  }
+.panel__back::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  bottom: -10px;
+  left: -100vw;
+  right: -100vw;
+  z-index: -1;
+  background: rgba(246, 243, 253, 0.97);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
 }
 
 @media (max-height: 500px) {

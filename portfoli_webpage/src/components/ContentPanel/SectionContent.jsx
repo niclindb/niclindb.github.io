@@ -79,6 +79,8 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
               <ul className="card__chips card__job-stack" aria-label={`${project.name} tech stack`}>
                 {project.stack.map((item) => <li key={item} className="chip">{item}</li>)}
               </ul>
+              {/* What the project is comes first, then what it looks like */}
+              <p className="card__summary">{project.summary}</p>
               {project.shot && (
                 <img
                   className="card__shot"
@@ -92,7 +94,6 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
                   alt={project.shot.alt}
                 />
               )}
-              <p className="card__summary">{project.summary}</p>
               <ul className="card__list">
                 {project.highlights.map((item) => <li key={item}>{item}</li>)}
               </ul>
