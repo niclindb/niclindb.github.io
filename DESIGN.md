@@ -18,34 +18,34 @@ colors:
   white: "#ffffff"
 typography:
   display:
-    fontFamily: "Space Grotesk, Inter, system-ui, sans-serif"
+    fontFamily: "Young Serif, Georgia, serif"
     fontSize: "clamp(1.9rem, 4vw, 2.5rem)"
     fontWeight: 600
     lineHeight: 1.2
   headline:
-    fontFamily: "Space Grotesk, Inter, system-ui, sans-serif"
+    fontFamily: "Young Serif, Georgia, serif"
     fontSize: "1.7rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Space Grotesk, Inter, system-ui, sans-serif"
+    fontFamily: "Young Serif, Georgia, serif"
     fontSize: "1.2rem"
     fontWeight: 600
     lineHeight: 1.3
   lead:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.55rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.075rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "0.9rem"
     fontWeight: 500
     lineHeight: 1.4
@@ -132,7 +132,7 @@ The playfulness lives in the scene and the transitions; the content itself is pl
 - Frosted glass on every surface: translucent white, background blur, a thin white edge, a soft violet shadow.
 - One accent, a mid violet, for actions, chips, list markers and focus rings.
 - Pills for every button and tag; generous rounded corners on every panel.
-- Space Grotesk for names and headings, Inter for everything you read.
+- Young Serif for names and headings, Atkinson Hyperlegible Next for everything you read.
 
 ## Colors
 
@@ -159,21 +159,21 @@ A cool, low-contrast morning palette: deep indigo ink, translucent white glass a
 
 ## Typography
 
-**Display Font:** Space Grotesk 500/600 (falls back to Inter)
-**Body Font:** Inter 400/500 (falls back to system-ui)
+**Display Font:** Young Serif 400, its only weight (falls back to Georgia)
+**Body Font:** Atkinson Hyperlegible Next 400/500 (falls back to system-ui)
 
-**Character:** Space Grotesk gives names and headings a slightly technical, geometric voice that suits a software developer; Inter keeps the reading text neutral and easy to skim.
+**Character:** Young Serif gives names and headings a warm, bookish voice that sets the site apart from the usual tech sans; Atkinson Hyperlegible Next, designed for low-vision readability, keeps the reading text clear and a little more distinctive than the usual neutral sans.
 
 ### Hierarchy
 - **Display** (600, clamp(1.9rem, 4vw, 2.5rem), 1.2): the section title at the top of an open panel.
 - **Headline** (600, 1.7rem, 1.2, -0.02em; 1.15rem on phones and short landscape screens): Nick's name in the header. The name lives only in the header, never repeated on the page.
-- **Lead** (Inter 500, 1.55rem, 1.4, -0.01em; 1.35rem on short laptop windows, clamp(1.2rem, 4.6vw, 1.5rem) in portrait): the one intro line on the homepage, full ink, 26rem max.
+- **Lead** (Atkinson Hyperlegible Next 500, 1.55rem, 1.4, -0.01em; 1.35rem on short laptop windows, clamp(1.2rem, 4.6vw, 1.5rem) in portrait): the one intro line on the homepage, full ink, 26rem max.
 - **Title** (600, 1.2rem, 1.3): project and job names inside a section, and the section titles in the homepage index (-0.01em there).
 - **Body** (400, 1.075rem, 1.65): panel text, in a column no wider than 620px.
 - **Label** (500, 0.85–0.95rem): buttons, chips, subheads, the subtitle, the homepage hint line. Index facts use the same size at 400 in Dusk Ink.
 
 ### Named Rules
-**The Two Families Rule.** Space Grotesk is only for names and headings; Inter is for everything else. No third font, and no Space Grotesk in running text.
+**The Two Families Rule.** Young Serif is only for names and headings; Atkinson Hyperlegible Next is for everything else. No third font, and no Young Serif in running text.
 
 ## Layout
 
@@ -219,7 +219,7 @@ Soft, rounded and quiet until hovered.
 ### Section Index (homepage)
 The real menu: keyboard and screen readers use it; the bubbles are the playful way in.
 - **Panel:** one Thick Frost glass panel (the standard glass recipe, 20px corners, 6px inner padding; 4px on phones).
-- **Rows:** full-width buttons, 46px tall (44px minimum on small screens), 14px corners. Section title (Title, Space Grotesk) on the left, a short fact (0.85rem Inter, Dusk Ink, right-aligned, one line in landscape) on the right, and an 18px stroked SVG arrow in Deep Violet at the end.
+- **Rows:** full-width buttons, 46px tall (44px minimum on small screens), 14px corners. Section title (Title, Young Serif) on the left, a short fact (0.85rem Atkinson Hyperlegible Next, Dusk Ink, right-aligned, one line in landscape) on the right, and an 18px stroked SVG arrow in Deep Violet at the end.
 - **Dividers:** a faint violet hairline (`rgba(109, 79, 216, 0.1)`) between rows, dropped on both sides of the lit row so the lit row reads as one soft shape.
 - **Lit (hover, focus, or its bubble hovered):** violet wash fill, title turns Deep Violet, arrow fades in and slides 6px into place (0.25s, entrance ease). Focus adds the standard 2px violet outline.
 - **Touch screens:** no hover, so the arrow shows at rest at 55% opacity to say rows open.
@@ -250,7 +250,7 @@ Arriving from a link like `#web-apps/northern-oasis-camping` scrolls to that pro
 ### Do:
 - **Do** build every new surface from the same glass recipe: Thick Frost fill, 18px blur, 1px Glass Edge, Float shadow, 20px corners.
 - **Do** keep violet (`#6d4fd8`) the single accent, and use the violet wash for anything secondary.
-- **Do** use Space Grotesk 600 for headings and Inter for all reading text, with body line height around 1.65.
+- **Do** use Young Serif 400 for headings and Atkinson Hyperlegible Next for all reading text, with body line height around 1.65.
 - **Do** keep reading columns at or under 620px and touch targets at 44px or more.
 - **Do** pair every bubble with a real, focusable row in the Section Index; the bubbles never carry navigation alone.
 - **Do** give every animation a `prefers-reduced-motion` off switch, and use the `cubic-bezier(0.22, 1, 0.36, 1)` ease for entrances.

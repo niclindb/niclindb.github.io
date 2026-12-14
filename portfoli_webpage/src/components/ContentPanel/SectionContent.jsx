@@ -33,6 +33,7 @@ export default function SectionContent({ section, headingLevel = 'h2', headingId
             <li key={job.company} className="card__degree">
               <SubHeading className="card__project-name">{job.company}</SubHeading>
               <p className="card__degree-name">{job.role}</p>
+              {job.when && <p className="card__degree-note">{job.when}</p>}
               <ul className="card__chips card__job-stack" aria-label="Tech stack">
                 {job.stack.map((item) => <li key={item} className="chip">{item}</li>)}
               </ul>

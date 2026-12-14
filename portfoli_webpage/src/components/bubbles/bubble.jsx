@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { useEffect, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useSpring, animated } from '@react-spring/three';
-import labelFont from '@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff?url';
+import labelFont from '@fontsource/young-serif/files/young-serif-latin-400-normal.woff?url';
 import { prefersReducedMotion } from '../../motion';
 
 const AnimatedMeshDistortMaterial = animated(MeshDistortMaterial);
@@ -17,6 +17,9 @@ const RUBBER = { mass: 0.8, tension: 420, friction: 9 };
 
 const ENTRANCE_S = 1.3;
 const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+
+const LABEL_SIZE = 0.3;
+const MIN_LABEL_PX = 13;
 
 export default function Bubble({
   children,
@@ -39,7 +42,15 @@ export default function Bubble({
   const drift = useRef();
   const body = useRef();
   const sinceLoad = useRef(0);
-  const { camera, size } = useThree();
+  const { camera, size, viewport } = useThree();
+  // Labels shrink with their bubble; on a phone the small bubbles' labels
+  // get a floor so they stay readable (about 13px), growing at most a
+  // third so the word still fits inside the bubble
+  const unitsPerPixel = viewport.width / size.width;
+  const labelSize = Math.min(
+    Math.max(LABEL_SIZE, (MIN_LABEL_PX * unitsPerPixel) / Math.max(baseScale, 0.001)),
+    LABEL_SIZE * 1.35
+  );
   const reduceMotion = prefersReducedMotion();
   const entranceDelay = reduceMotion ? 0 : 0.25 + index * 0.14;
 
@@ -180,7 +191,7 @@ export default function Bubble({
           >
             <Text
               font={labelFont}
-              fontSize={0.3}
+              fontSize={labelSize}
               color="#23244d"
               anchorX="center"
               anchorY="middle"

@@ -1,13 +1,14 @@
 // Text shown when a bubble is opened, and on the plain HTML fallback page.
 // Order matches the bubble layout in components/bubbles/bubbleGroup.jsx.
 // Web Apps comes first because the live projects are the strongest proof,
-// then Skills and Education (Nick's call), then the rest.
+// then Experience, the current internship and research (Nick's call,
+// 2026-12-13), then Skills and Education, then the rest.
 
 export const sections = [
   {
     label: 'Web Apps',
     // One line beside the section in the homepage index
-    fact: 'Booking site, Shopify POS tools and more',
+    fact: 'Booking site, Shopify POS and more',
     // Opens this section from a link: niclindb.github.io/#web-apps
     slug: 'web-apps',
     // Asked at the end of the section, next to Email me and Resume
@@ -90,6 +91,53 @@ export const sections = [
     ],
   },
   {
+    label: 'Experience',
+    // One line beside the section in the homepage index
+    fact: 'Shumaker intern, MSU research',
+    // Opens this section from a link: niclindb.github.io/#experience
+    // (the old #about-me link still works, see deepLink.js)
+    slug: 'experience',
+    // Asked at the end of the section, next to Email me and Resume
+    contactPrompt: 'Hiring for a developer role?',
+    title: 'Experience',
+    // Roles and dates are from public/Resume.pdf; the Figma and municipality
+    // details are from Nick. Client sites aren't named.
+    jobs: [
+      {
+        company: 'Shumaker Technology Group',
+        role: 'Web Development Intern',
+        when: 'September 2026 to present',
+        stack: ['WordPress', 'Figma'],
+        highlights: [
+          'Build new responsive, WCAG-accessible WordPress sites from Figma designs, mostly for municipalities and townships',
+          'Maintain live client sites, from page changes and announcements to support tickets',
+        ],
+      },
+      {
+        company: 'Michigan State University',
+        role: 'Student Research Assistant, Biosystems & Agricultural Engineering',
+        when: 'June to August 2026',
+        stack: ['ROS 2', 'TensorRT'],
+        highlights: [
+          'Integrated a 3D opponent detection model into ROS 2 for autonomous racing',
+          'Optimized it with TensorRT to run inference in under 6 ms',
+          'Checked detection and position accuracy against ground-truth benchmarks so it could be trusted in real-time racing',
+        ],
+      },
+      {
+        company: 'Getz’s Clothiers',
+        role: 'Software Developer',
+        when: 'Marquette, Michigan · March 2022 to May 2026',
+        stack: ['Shopify', 'React', 'Liquid'],
+        highlights: [
+          'Built the store’s custom point-of-sale features and an inventory app for its staff',
+        ],
+        // The details live with the project in Web Apps, so they aren't repeated here
+        link: { href: '#shopify-extensions', text: 'See the Shopify extensions' },
+      },
+    ],
+  },
+  {
     label: 'Skills',
     // One line beside the section in the homepage index
     fact: 'React, TypeScript, C++, ROS 2',
@@ -109,35 +157,29 @@ export const sections = [
           { name: 'React', where: 'Shopify extensions at Getz’s Clothiers, and this site' },
           { name: 'TypeScript', where: 'Top Ledger, a full-stack betting tracker' },
           { name: 'JavaScript', where: 'Getz’s Shopify tools, and this site' },
-          { name: 'HTML & CSS', where: 'The layout and glass styling of this site' },
-          { name: 'WordPress', where: 'Building and updating client sites at Shumaker Technology Group' },
-          { name: 'Figma', where: 'Turning designs into WordPress sites at Shumaker' },
+          { name: 'WordPress & Figma', where: 'Building client sites from Figma designs at Shumaker Technology Group' },
           { name: 'Three.js', where: 'The 3D bubbles on this site, with React Three Fiber' },
         ],
       },
       {
         name: 'Data',
         items: [
-          { name: 'SQL & PostgreSQL', where: 'Users and wagers as related tables in Top Ledger' },
-          { name: 'Supabase', where: 'Authentication and database for Top Ledger' },
+          { name: 'SQL & PostgreSQL', where: 'Users and wagers as related tables in Top Ledger, with Supabase for sign-in' },
           { name: 'REST APIs', where: 'Live odds and game data in Top Ledger' },
         ],
       },
       {
         name: 'Shopify',
         items: [
-          { name: 'Shopify POS', where: 'Automatic discounts, held inventory and charge-account orders at Getz’s' },
+          { name: 'Shopify POS & Liquid', where: 'Automatic discounts, held inventory and charge-account orders at Getz’s' },
           { name: 'GraphQL', where: 'Getz’s custom Shopify extensions' },
-          { name: 'Liquid', where: 'Custom point-of-sale features at Getz’s' },
           { name: 'Node.js', where: 'Getz’s custom Shopify app' },
         ],
       },
       {
         name: 'Systems & algorithms',
         items: [
-          { name: 'C++', where: 'The parallel merge sort here, and an AVL tree database' },
-          { name: 'Parallel programming', where: 'The merge sort, and NMU’s Parallel and Distributed Processing course' },
-          { name: 'Data structures', where: 'A self-balancing AVL tree for storing and searching records' },
+          { name: 'C++', where: 'The parallel merge sort here, and a self-balancing AVL tree for storing and searching records' },
           { name: 'ROS 2', where: 'A real-time 3D opponent detector for autonomous racing at MSU, sped up with TensorRT' },
         ],
       },
@@ -146,7 +188,6 @@ export const sections = [
         items: [
           { name: 'Docker', where: 'Getz’s custom Shopify app' },
           { name: 'Git & GitHub', where: 'Version control for this site and my other projects' },
-          { name: 'Vite & Vitest', where: 'Building and testing this site, with tests run on every pull request' },
         ],
       },
       {
@@ -210,50 +251,6 @@ export const sections = [
       'With p threads, sorting the slices is fully parallel, so each thread does about 1/p of the O(n log n) work',
       'Each merge round halves the number of busy threads, and the last merge of the two halves runs on one thread, which is what limits the speedup',
       'The visualizer above counts every comparison as a step, so the speedup it shows is measured against one thread sorting the same array',
-    ],
-  },
-  {
-    label: 'Experience',
-    // One line beside the section in the homepage index
-    fact: 'Shumaker intern, MSU research',
-    // Opens this section from a link: niclindb.github.io/#experience
-    // (the old #about-me link still works, see deepLink.js)
-    slug: 'experience',
-    // Asked at the end of the section, next to Email me and Resume
-    contactPrompt: 'Hiring for a developer role?',
-    title: 'Experience',
-    // Roles and dates are from public/Resume.pdf; the Figma and municipality
-    // details are from Nick. Client sites aren't named.
-    jobs: [
-      {
-        company: 'Shumaker Technology Group',
-        role: 'Web Development Intern · September 2026 to present',
-        stack: ['WordPress', 'Figma'],
-        highlights: [
-          'Build new responsive, WCAG-accessible WordPress sites from Figma designs, mostly for municipalities and townships',
-          'Maintain live client sites, from page changes and announcements to support tickets',
-        ],
-      },
-      {
-        company: 'Michigan State University · Biosystems & Agricultural Engineering',
-        role: 'Student Research Assistant · June to August 2026',
-        stack: ['ROS 2', 'TensorRT'],
-        highlights: [
-          'Integrated a 3D opponent detection model into ROS 2 for autonomous racing',
-          'Optimized it with TensorRT to run inference in under 6 ms',
-          'Checked detection and position accuracy against ground-truth benchmarks so it could be trusted in real-time racing',
-        ],
-      },
-      {
-        company: 'Getz’s Clothiers · Marquette, Michigan',
-        role: 'Software Developer · March 2022 to May 2026',
-        stack: ['Shopify', 'React', 'Liquid'],
-        highlights: [
-          'Built the store’s custom point-of-sale features and an inventory app for its staff',
-        ],
-        // The details live with the project in Web Apps, so they aren't repeated here
-        link: { href: '#shopify-extensions', text: 'See the Shopify extensions' },
-      },
     ],
   },
 ];

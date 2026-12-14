@@ -65,8 +65,8 @@ test('opens as a dialog with focus on the section heading', () => {
 });
 
 test('keeps focus on the arrow used to move between sections', () => {
-  render(<ContentPanel index={at('Merge Sort')} entrance="next" onClose={() => {}} onNavigate={() => {}} />);
-  expect(screen.getByRole('button', { name: /Experience/ })).toHaveFocus();
+  render(<ContentPanel index={at('Skills')} entrance="next" onClose={() => {}} onNavigate={() => {}} />);
+  expect(screen.getByRole('button', { name: /^Education/ })).toHaveFocus();
 });
 
 test('Tab cycles inside the open section', () => {

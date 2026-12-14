@@ -8,6 +8,15 @@ import './ContentPanel.css';
 
 const HOME_BUBBLE_SIZE = 180;
 
+// Positions are kept in the side margins, clear of the 620px text column
+const DRIFT = [
+  { left: '7%', top: '22%', size: 120, delay: '0s', duration: '19s' },
+  { left: '14%', top: '64%', size: 64, delay: '-6s', duration: '23s' },
+  { left: '3%', top: '80%', size: 38, delay: '-11s', duration: '17s' },
+  { left: '82%', top: '30%', size: 84, delay: '-3s', duration: '21s' },
+  { left: '88%', top: '70%', size: 140, delay: '-9s', duration: '25s' },
+];
+
 // What was inside a popped bubble, shown over a frosted backdrop.
 // entrance is 'pop' after a bubble bursts, or 'next'/'prev' when moving
 // between sections. home is where the bubble lives on screen, so that Back
@@ -137,6 +146,17 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
 
   return (
     <div ref={layerRef} className="panel-layer">
+      {/* A few glass bubbles drifting in the space beside the text, so the
+          inside of a bubble still feels like part of the bubble world */}
+      <div className="panel-layer__drift" aria-hidden="true">
+        {DRIFT.map((b, i) => (
+          <span
+            key={i}
+            className="panel-layer__bubble"
+            style={{ left: b.left, top: b.top, width: b.size, height: b.size, animationDelay: b.delay, animationDuration: b.duration }}
+          />
+        ))}
+      </div>
       <article
         key={index}
         ref={panelRef}

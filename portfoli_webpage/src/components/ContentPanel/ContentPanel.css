@@ -10,10 +10,52 @@
   justify-content: center;
   padding: 112px 20px 32px;
   box-sizing: border-box;
-  background: rgba(248, 245, 255, 0.78);
-  backdrop-filter: blur(18px) saturate(120%);
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  /* Thin enough frost that the blurred bubble scene still glows through,
+     with a soft iridescent light where the title sits */
+  background:
+    radial-gradient(ellipse 520px 260px at 38% 14%, rgba(196, 170, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse 420px 220px at 62% 10%, rgba(245, 196, 214, 0.3), transparent 70%),
+    rgba(248, 245, 255, 0.64);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
   animation: layer-in 0.25s ease-out both;
+}
+
+.panel-layer__drift {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Glass bubbles: clear in the middle, a bright rim, a faint iridescent tint */
+.panel-layer__bubble {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 6%, transparent 14%),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(255, 255, 255, 0.55) 72%, rgba(196, 170, 255, 0.4) 86%, rgba(245, 196, 214, 0.45) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  opacity: 0.7;
+  animation: drift-float 21s ease-in-out infinite alternate;
+}
+
+@keyframes drift-float {
+  from { transform: translate(0, 0); }
+  to { transform: translate(14px, -46px); }
+}
+
+/* Only where there is room beside the column */
+@media (max-width: 1099px) {
+  .panel-layer__drift {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-layer__bubble {
+    animation: none;
+  }
 }
 
 @keyframes layer-in {
@@ -163,7 +205,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.3;
   color: var(--ink);
   text-wrap: balance;

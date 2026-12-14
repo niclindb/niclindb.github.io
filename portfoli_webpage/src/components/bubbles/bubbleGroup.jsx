@@ -12,10 +12,10 @@ import { sections } from '../../content';
 const SPREAD = 1.12;
 const CLUSTER = [
   { x: -0.88, y: 1.19, r: 1.6 }, // Web Apps
+  { x: 2.15, y: -1.07, r: 0.95 }, // Experience
   { x: 1.95, y: 1.21, r: 0.9 }, // Skills
   { x: -2.22, y: -1.54, r: 0.88 }, // Education
   { x: -0.03, y: -1.93, r: 1.07 }, // Merge Sort
-  { x: 2.15, y: -1.07, r: 0.95 }, // Experience
 ].map(({ x, y, r }) => ({ x: x * SPREAD, y: y * SPREAD, r }));
 
 const bounds = CLUSTER.reduce(
