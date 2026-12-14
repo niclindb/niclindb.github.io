@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Arrow } from '../Icons';
 import { sections } from '../../content';
 import { prefersReducedMotion } from '../../motion';
 import SectionContent from './SectionContent';
@@ -134,16 +135,22 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
           <aside className="panel__contact" aria-label="Get in touch">
             <p className="panel__contact-text">{section.contactPrompt ?? 'Want to talk?'}</p>
             <div className="panel__contact-actions">
-              <a className="panel__contact-action panel__contact-action--primary" href={`mailto:${EMAIL}`}>
-                Email me
-              </a>
               <a
                 className="panel__contact-action"
                 href={`${import.meta.env.BASE_URL}Resume.pdf`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                </svg>
                 Resume<span className="visually-hidden"> (PDF, opens in a new tab)</span>
+              </a>
+              <a className="panel__contact-action panel__contact-action--primary" href={`mailto:${EMAIL}`}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M0 3v18h24V3H0zm21.518 2L12 12.713 2.482 5h19.036zM2 19V7.183l10 8.104 10-8.104V19H2z" />
+                </svg>
+                Email me
               </a>
             </div>
           </aside>
@@ -151,10 +158,10 @@ export default function ContentPanel({ index, entrance = 'pop', home, linkedProj
 
         <nav className="panel__nav" aria-label="Sections">
           <button ref={prevRef} type="button" onClick={() => onNavigate(prev, 'prev')}>
-            <span aria-hidden="true">← </span>{sections[prev].label}
+            <Arrow direction="left" />{sections[prev].label}
           </button>
           <button ref={nextRef} type="button" onClick={() => onNavigate(next, 'next')}>
-            {sections[next].label}<span aria-hidden="true"> →</span>
+            {sections[next].label}<Arrow />
           </button>
         </nav>
       </article>
